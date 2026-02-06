@@ -52,13 +52,13 @@ Repository **Seminar Chuyên đề** được sử dụng để lưu trữ **to�
 
 ### Nội dung chính
 
-* **Week 1 – Vibe Coding**
+* **[Week 1 – Vibe Coding](Week1%20-%20Vibe%20Coding/README.md)**
   Làm quen và thực hành sử dụng **GitHub Copilot** trong quá trình lập trình.
 
-* **Week 2 – N8N**
+* **[Week 2 – N8N](Week2%20-%20N8N/README.md)**
   Xây dựng **workflow tự động hóa với N8N**, sử dụng Docker, xử lý message và AI Agent.
 
-* **Week 3 – Trắc nghiệm**
+* **[Week 3 – TracNghiem](Week3%20-%20TracNghiem/README.md)**
   Thực hiện bài tập trắc nghiệm và tổng hợp nội dung theo yêu cầu học phần.
 
 ---
