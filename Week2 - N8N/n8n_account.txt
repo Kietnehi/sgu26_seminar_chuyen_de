@@ -1,0 +1,3 @@
+mail: tranhalinh@gmail.com
+password: Tranhalinh111
+api_groq = "YOUR_API_KEY"
