@@ -59,7 +59,7 @@ Repository **Seminar Chuyên đề** được sử dụng để lưu trữ **to�
   Xây dựng **workflow tự động hóa với N8N**, sử dụng Docker, xử lý message và AI Agent.
 
 * **[Week 3 – TracNghiem](Week3%20-%20TracNghiem/README.md)**
-  Thực hiện bài tập trắc nghiệm và tổng hợp nội dung theo yêu cầu học phần.
+  Thực hiện bài tập trắc nghiệm và tổng hợp nội dung theo yêu cầu học phần..
 
 ---
 
