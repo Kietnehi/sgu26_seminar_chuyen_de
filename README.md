@@ -1,3 +1,67 @@
+---
+
+# 📘 SEMINAR CHUYÊN ĐỀ
+
+## 📌 Thông tin dự án
+
+* **Tên dự án**: **Seminar Chuyên đề**
+* **Giảng viên hướng dẫn**: **TS. Đỗ Như Tài**
+* **Sinh viên thực hiện**: **Trương Phú Kiệt**
+* **Mã số sinh viên (MSSV)**: **3122411109**
+* **Lớp**: **DCT122C3**
+* **Trường**: **Trường Đại học Sài Gòn**
+
+---
+
+## 📂 Cấu trúc thư mục
+
+```bash
+📦 SEMINAR CHUYÊN ĐỀ
+├── README.md
+│
+├── Week1 - Vibe Coding
+│   ├── README.md
+│   └── README_Github_Copilot.md
+│
+├── Week2 - N8N
+│   ├── image/
+│   ├── n8n_data/
+│   ├── Bai02_AiAgent_TruongPhuKiet_3122411109.*
+│   ├── clean_msg.js
+│   ├── docker-compose.yml
+│   ├── n8n_account.txt
+│   ├── n8n_slide.pdf
+│   ├── promt.txt
+│   └── README.md
+│
+├── Week3 - TracNghiem
+│   ├── BT03_TRUONGPHUKIET_3122411109.docx
+│   ├── DIRECTORY_TREE.md
+│   └── README.md
+│
+└── DIRECTORY_TREE.md
+```
+
+> 📌 *Lưu ý: Một số file có đuôi (`.docx`, `.pdf`) có thể thay đổi tùy theo phiên bản nộp bài.*
+
+---
+
+## 📝 Giới thiệu
+
+Repository **Seminar Chuyên đề** được sử dụng để lưu trữ **toàn bộ bài tập, tài liệu và nội dung thực hành theo từng tuần** của học phần *Seminar Chuyên đề*.
+
+### Nội dung chính
+
+* **Week 1 – Vibe Coding**
+  Làm quen và thực hành sử dụng **GitHub Copilot** trong quá trình lập trình.
+
+* **Week 2 – N8N**
+  Xây dựng **workflow tự động hóa với N8N**, sử dụng Docker, xử lý message và AI Agent.
+
+* **Week 3 – Trắc nghiệm**
+  Thực hiện bài tập trắc nghiệm và tổng hợp nội dung theo yêu cầu học phần.
+
+---
 
 
 
@@ -67,3 +131,4 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=80&section=footer"/>
 
 </div>
+
