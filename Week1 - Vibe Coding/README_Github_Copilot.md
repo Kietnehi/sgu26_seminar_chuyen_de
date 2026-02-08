@@ -91,6 +91,6 @@ Workshop hiện có tài liệu bằng các ngôn ngữ:
 Workshop này phù hợp cho lập trình viên muốn:
 - Làm quen và khai thác sâu **GitHub Copilot**
 - Phát triển ứng dụng nhanh với AI
-- Làm việc trong môi trường đa ngôn ngữ và cloud-native
+- Làm việc trong môi trường đa ngôn ngữ và cloud-native 
 
 **Let’s vibe-code with GitHub Copilot!**
