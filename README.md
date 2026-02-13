@@ -18,29 +18,35 @@
 ```bash
 📦 SEMINAR CHUYÊN ĐỀ
 ├── README.md
+├── .gitignore
 │
-├── Week1 - Vibe Coding
+├── Week1 - Vibe Coding/
+│   ├── 00_setup.docx
+│   ├── 03_java.docx
+│   ├── 04-dotnet_report.docx
+│   ├── 05-containerization_report.docx
+│   ├── Báo cáo Python backend.docx
+│   ├── pipeline_python_backend.jpg
+│   ├── Pipeline_Python_Backend.png
+│   ├── Python_Backend.png
 │   ├── README.md
 │   └── README_Github_Copilot.md
 │
-├── Week2 - N8N
-│   ├── image/
-│   ├── n8n_data/
-│   ├── Bai02_AiAgent_TruongPhuKiet_3122411109.*
+├── Week2 - N8N/
+│   ├── Bai02_AiAgent_TruongPhuKiet_3122411109.docx
 │   ├── clean_msg.js
 │   ├── docker-compose.yml
 │   ├── n8n_account.txt
 │   ├── n8n_slide.pdf
 │   ├── promt.txt
-│   └── README.md
+│   ├── README.md
+│   └── image/
 │
-├── Week3 - TracNghiem
-│   ├── BT03_TRUONGPHUKIET_3122411109.docx
-│   ├── DIRECTORY_TREE.md
-│   └── README.md
-│
-└── DIRECTORY_TREE.md
+└── Week3 - TracNghiem/
+    ├── BT03_TRUONGPHUKIET-3122411109.docx
+    └── README.md
 ```
+
 
 > 📌 *Lưu ý: Một số file có đuôi (`.docx`, `.pdf`) có thể thay đổi tùy theo phiên bản nộp bài.*
 
