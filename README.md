@@ -16,35 +16,43 @@
 ## 📂 Cấu trúc thư mục
 
 ```bash
-📦 SEMINAR CHUYÊN ĐỀ
-├── README.md
-├── .gitignore
-│
-├── Week1 - Vibe Coding/
-│   ├── 00_setup.docx
-│   ├── 03_java.docx
-│   ├── 04-dotnet_report.docx
-│   ├── 05-containerization_report.docx
-│   ├── Báo cáo Python backend.docx
-│   ├── pipeline_python_backend.jpg
-│   ├── Pipeline_Python_Backend.png
-│   ├── Python_Backend.png
-│   ├── README.md
-│   └── README_Github_Copilot.md
-│
-├── Week2 - N8N/
-│   ├── Bai02_AiAgent_TruongPhuKiet_3122411109.docx
-│   ├── clean_msg.js
-│   ├── docker-compose.yml
-│   ├── n8n_account.txt
-│   ├── n8n_slide.pdf
-│   ├── promt.txt
-│   ├── README.md
-│   └── image/
-│
-└── Week3 - TracNghiem/
-    ├── BT03_TRUONGPHUKIET-3122411109.docx
-    └── README.md
+Seminar chuyên đề/
+├── 📄 .gitignore
+├── 📄 DIRECTORY_TREE.md
+├── 📄 README.md
+├── 📁 Week1 - Vibe Coding
+│   ├── 📄 00_setup.docx
+│   ├── 📄 01_python.docx
+│   ├── 📄 02_javascript.docx
+│   ├── 📄 03_java.docx
+│   ├── 📄 04-dotnet_report.docx
+│   ├── 📄 05-containerization_report.docx
+│   ├── 📄 Báo cáo tổng.docx
+│   ├── 📄 README.md
+│   └── 📄 README_Github_Copilot.md
+├── 📁 Week2 - N8N
+│   ├── 📄 Bai02_AiAgent_TruongPhuKiet_3122411109.docx
+│   ├── 📄 README.md
+│   ├── 📄 clean_msg.js
+│   ├── 📄 docker-compose.yml
+│   ├── 📁 image
+│   ├── 📄 n8n_account.txt
+│   ├── 📁 n8n_data
+│   │   ├── 📄 config
+│   │   ├── 📄 crash.journal
+│   │   ├── 📄 database.sqlite
+│   │   ├── 📄 database.sqlite-shm
+│   │   ├── 📄 database.sqlite-wal
+│   │   ├── 📄 n8nEventLog-1.log
+│   │   ├── 📄 n8nEventLog.log
+│   │   └── 📁 nodes
+│   │       └── 📄 package.json
+│   ├── 📄 n8n_slide.pdf
+│   └── 📄 promt.txt
+├── 📁 Week3 - TracNghiem
+│   ├── 📄 BT03_TRUONGPHUKIET-3122411109.docx
+│   └── 📄 README.md
+└── 📁 image
 ```
 
 
