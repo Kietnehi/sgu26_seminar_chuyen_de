@@ -1,15 +1,31 @@
 
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:667eea,100:764ba2&height=200&section=header&text=SEMINAR%20CHUYÊN%20ĐỀ&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=SGU26%20-%20Trường%20Đại%20học%20Sài%20Gòn&descAlignY=58&descColor=ddddff"/>
+
+[![GitHub last commit](https://img.shields.io/github/last-commit/Kietnehi/sgu26_seminar_chuyen_de?style=flat-square&color=blue)](https://github.com/Kietnehi/sgu26_seminar_chuyen_de)
+[![GitHub repo size](https://img.shields.io/github/repo-size/Kietnehi/sgu26_seminar_chuyen_de?style=flat-square&color=green)](https://github.com/Kietnehi/sgu26_seminar_chuyen_de)
+[![GitHub stars](https://img.shields.io/github/stars/Kietnehi/sgu26_seminar_chuyen_de?style=flat-square&color=yellow)](https://github.com/Kietnehi/sgu26_seminar_chuyen_de/stargazers)
+
+</div>
+
 ---
+
 # 📘 SEMINAR CHUYÊN ĐỀ
 
 ## 📌 Thông tin dự án
 
-* **Tên dự án**: **Seminar Chuyên đề**
-* **Giảng viên hướng dẫn**: **TS. Đỗ Như Tài**
-* **Sinh viên thực hiện**: **Trương Phú Kiệt**
-* **Mã số sinh viên (MSSV)**: **3122411109**
-* **Lớp**: **DCT122C3**
-* **Trường**: **Trường Đại học Sài Gòn**
+| Thông tin | Chi tiết |
+|-----------|----------|
+| **Tên dự án** | Seminar Chuyên đề |
+| **Học phần** | Seminar Chuyên đề – SGU26 |
+| **Giảng viên hướng dẫn** | TS. Đỗ Như Tài |
+| **Sinh viên thực hiện** | Trương Phú Kiệt |
+| **Mã số sinh viên (MSSV)** | 3122411109 |
+| **Lớp** | DCT122C3 |
+| **Trường** | Trường Đại học Sài Gòn |
+| **Năm học** | 2025 – 2026 |
+| **GitHub Repository** | [sgu26_seminar_chuyen_de](https://github.com/Kietnehi/sgu26_seminar_chuyen_de) |
 
 ---
 
@@ -19,61 +35,194 @@
 Seminar chuyên đề/
 ├── 📄 .gitignore
 ├── 📄 DIRECTORY_TREE.md
-├── 📄 README.md
-├── 📁 Week1 - Vibe Coding
-│   ├── 📄 00_setup.docx
-│   ├── 📄 01_python.docx
-│   ├── 📄 02_javascript.docx
-│   ├── 📄 03_java.docx
-│   ├── 📄 04-dotnet_report.docx
-│   ├── 📄 05-containerization_report.docx
-│   ├── 📄 Báo cáo tổng.docx
-│   ├── 📄 README.md
-│   └── 📄 README_Github_Copilot.md
-├── 📁 Week2 - N8N
-│   ├── 📄 Bai02_AiAgent_TruongPhuKiet_3122411109.docx
-│   ├── 📄 README.md
-│   ├── 📄 clean_msg.js
-│   ├── 📄 docker-compose.yml
-│   ├── 📁 image
-│   ├── 📄 n8n_account.txt
-│   ├── 📁 n8n_data
-│   │   ├── 📄 config
-│   │   ├── 📄 crash.journal
-│   │   ├── 📄 database.sqlite
-│   │   ├── 📄 database.sqlite-shm
-│   │   ├── 📄 database.sqlite-wal
-│   │   ├── 📄 n8nEventLog-1.log
-│   │   ├── 📄 n8nEventLog.log
-│   │   └── 📁 nodes
-│   │       └── 📄 package.json
-│   ├── 📄 n8n_slide.pdf
-│   └── 📄 promt.txt
-├── 📁 Week3 - TracNghiem
-│   ├── 📄 BT03_TRUONGPHUKIET-3122411109.docx
-│   └── 📄 README.md
-└── 📁 image
+├── 📄 README.md                          ← Tổng quan dự án (file này)
+├── 📁 image/                             ← Hình ảnh dùng chung
+├── 📁 Week1 - Vibe Coding/               ← Tuần 1: GitHub Copilot & Vibe Coding
+│   ├── 📄 00_setup.docx                  ← Hướng dẫn thiết lập môi trường
+│   ├── 📄 01_python.docx                 ← Báo cáo thực hành Python Backend
+│   ├── 📄 02_javascript.docx             ← Báo cáo thực hành JavaScript Frontend
+│   ├── 📄 03_java.docx                   ← Báo cáo migrate sang Java Spring Boot
+│   ├── 📄 04-dotnet_report.docx          ← Báo cáo migrate sang .NET Blazor
+│   ├── 📄 05-containerization_report.docx← Báo cáo Docker Containerization
+│   ├── 📄 Báo cáo tổng.docx              ← Báo cáo tổng kết tuần 1
+│   ├── 📄 README.md                      ← Mô tả chi tiết tuần 1
+│   └── 📄 README_Github_Copilot.md       ← Hướng dẫn sử dụng GitHub Copilot
+├── 📁 Week2 - N8N/                       ← Tuần 2: N8N Workflow Automation
+│   ├── 📄 Bai02_AiAgent_TruongPhuKiet_3122411109.docx ← Báo cáo AI Agent
+│   ├── 📄 README.md                      ← Mô tả chi tiết tuần 2
+│   ├── 📄 clean_msg.js                   ← Script xử lý/làm sạch tin nhắn
+│   ├── 📄 docker-compose.yml             ← Cấu hình Docker Compose cho N8N
+│   ├── 📄 n8n_account.txt               ← Ghi chú tài khoản N8N
+│   ├── 📄 n8n_slide.pdf                  ← Slide thuyết trình N8N
+│   ├── 📄 promt.txt                      ← Các mẫu prompt AI dùng trong workflow
+│   ├── 📁 image/                         ← Hình ảnh minh họa workflow
+│   └── 📁 n8n_data/                      ← Dữ liệu persist của n8n
+│       ├── 📄 config                     ← File cấu hình N8N
+│       ├── 📄 database.sqlite            ← CSDL SQLite lưu workflow & dữ liệu
+│       ├── 📄 database.sqlite-shm        ← Shared memory file của SQLite
+│       ├── 📄 database.sqlite-wal        ← Write-ahead log của SQLite
+│       ├── 📄 crash.journal              ← Nhật ký crash (nếu có)
+│       ├── 📄 n8nEventLog.log            ← Log sự kiện N8N
+│       └── 📁 nodes/                     ← Custom nodes
+│           └── 📄 package.json           ← Khai báo dependency custom nodes
+├── 📁 Week3 - TracNghiem/                ← Tuần 3: Trắc nghiệm & Kiến trúc PM
+│   ├── 📄 BT03_TRUONGPHUKIET-3122411109.docx ← Bài tập trắc nghiệm nộp bài
+│   └── 📄 README.md                      ← Tóm tắt kiến trúc phần mềm
 ```
 
-
-> 📌 *Lưu ý: Một số file có đuôi (`.docx`, `.pdf`) có thể thay đổi tùy theo phiên bản nộp bài.*
+> 📌 *Lưu ý: Một số file có đuôi `.docx`, `.pdf` có thể thay đổi tùy theo phiên bản nộp bài.*
 
 ---
 
-## 📝 Giới thiệu
+## 📝 Giới thiệu tổng quan
 
-Repository **Seminar Chuyên đề** được sử dụng để lưu trữ **toàn bộ bài tập, tài liệu và nội dung thực hành theo từng tuần** của học phần *Seminar Chuyên đề*.
+Repository **Seminar Chuyên đề** được sử dụng để lưu trữ **toàn bộ bài tập, tài liệu và nội dung thực hành theo từng tuần** của học phần *Seminar Chuyên đề* – SGU26.
 
-### Nội dung chính
+Mục tiêu của học phần là giúp sinh viên tiếp cận và thực hành các **công nghệ hiện đại** trong phát triển phần mềm, bao gồm:
+- Lập trình có sự hỗ trợ của AI (AI-assisted coding)
+- Tự động hóa quy trình bằng no-code / low-code (N8N)
+- Kiến trúc phần mềm doanh nghiệp hiện đại
 
-* **[Week 1 – Vibe Coding](Week1%20-%20Vibe%20Coding/README.md)**
-  Làm quen và thực hành sử dụng **GitHub Copilot** trong quá trình lập trình.
+---
 
-* **[Week 2 – N8N](Week2%20-%20N8N/README.md)**
-  Xây dựng **workflow tự động hóa với N8N**, sử dụng Docker, xử lý message và AI Agent.
+## 📅 Tổng quan các tuần học
 
-* **[Week 3 – TracNghiem](Week3%20-%20TracNghiem/README.md)**
-  Thực hiện bài tập trắc nghiệm và tổng hợp nội dung theo yêu cầu học phần..
+| Tuần | Chủ đề | Công nghệ | Trạng thái |
+|------|--------|-----------|------------|
+| Week 1 | Vibe Coding với GitHub Copilot | Python, FastAPI, React, Java, .NET, Docker | ✅ Hoàn thành |
+| Week 2 | N8N Workflow Automation & AI Agent | N8N, Docker, JavaScript, AI Prompt | ✅ Hoàn thành |
+| Week 3 | Trắc nghiệm & Kiến trúc phần mềm | Microservices, SOLID, CQRS, Kafka | ✅ Hoàn thành |
+
+---
+
+## 🗂️ Chi tiết từng tuần
+
+### 📗 [Week 1 – Vibe Coding với GitHub Copilot](Week1%20-%20Vibe%20Coding/README.md)
+
+> **Mục tiêu**: Trải nghiệm quy trình "Vibe Coding" – lập trình với AI như một kiến trúc sư chỉ huy GitHub Copilot Agent để xây dựng và migrate toàn bộ ứng dụng.
+
+#### 🎯 Kịch bản thực hành
+Xây dựng một **Micro Social Media App** cho tập đoàn bán lẻ **Contoso** với deadline cực gấp, trải qua 4 giai đoạn:
+
+| Giai đoạn | Nội dung | Tech Stack |
+|-----------|----------|------------|
+| 🟢 Giai đoạn 1 | Thiết lập môi trường & đọc PRD | GitHub Copilot, VS Code / Codespaces |
+| 🟡 Giai đoạn 2 | Xây dựng MVP | Python 3.12+, FastAPI, Node.js, React |
+| 🟠 Giai đoạn 3 | Migration sang Enterprise | Java 21, Spring Boot, C#, .NET 9, Blazor |
+| 🔵 Giai đoạn 4 | Containerization & Production | Docker, Docker Compose |
+
+#### 📦 Kết quả đạt được
+- ✅ Xây dựng REST API với **Python FastAPI** (CRUD Users & Posts)
+- ✅ Tích hợp **React Frontend** với Python Backend
+- ✅ **Migrate** toàn bộ Python → **Java Spring Boot** bằng AI
+- ✅ **Migrate** React → **Blazor (.NET 9)** bằng AI
+- ✅ **Dockerize** toàn bộ stack thành `docker-compose.yml`
+
+#### 🛠️ Công cụ & Công nghệ
+`GitHub Copilot` `Python` `FastAPI` `Node.js` `React` `Java` `Spring Boot` `C#` `.NET 9` `Blazor` `Docker`
+
+---
+## 📘 Week 2 – N8N Workflow Automation & AI Agent
+
+> **Mục tiêu**: Xây dựng và vận hành các workflow tự động hóa thực tế bằng N8N, tích hợp AI Agent để xử lý thông minh.
+
+---
+
+## 🎯 Nội dung thực hành
+
+### 1. Cài đặt và cấu hình N8N
+- Chạy N8N bằng Docker Compose
+- Cấu hình biến môi trường, authentication, webhook URL
+- Quản lý dữ liệu persist với SQLite
+
+### 2. Xây dựng Workflow
+- Thiết kế các workflow tự động xử lý dữ liệu
+- Tích hợp HTTP Request, Webhook Trigger
+- Xử lý và làm sạch tin nhắn với `clean_msg.js`
+
+### 3. Tích hợp AI Agent
+- Kết nối N8N với các mô hình AI (LLM)
+- Thiết kế prompt templates trong `prompt.txt`
+- Xây dựng luồng chat thông minh tự động
+
+### 4. Custom Nodes
+- Phát triển custom node bằng Node.js
+- Tích hợp vào N8N runtime
+
+### 5. N8N Quick Tunnels (Personal Repository)
+
+Repo cá nhân:  
+👉 https://github.com/Kietnehi/n8n_quick_tunnels
+
+Cho phép tạo **public tunnel cho N8N khi chạy local**
+
+Hỗ trợ:
+- Cloudflared Tunnel
+- Ngrok Tunnel
+
+Hướng dẫn:
+- Chạy N8N ở môi trường local
+- Tạo public tunnel để expose N8N ra internet
+- Cấu hình webhook URL tương ứng cho Telegram / Webhook / AI Agent
+
+Phục vụ mục đích:
+- Test webhook nhanh
+- Demo workflow
+- Tích hợp hệ thống bên ngoài khi đang phát triển local
+
+---
+
+## ⚙️ Cách chạy nhanh
+
+```bash
+# Di chuyển vào thư mục Week2
+cd "Week2 - N8N"
+
+# Khởi động N8N bằng Docker
+docker-compose up -d
+
+# Truy cập giao diện tại
+# http://localhost:5678
+```
+
+## 🛠️ Công cụ & Công nghệ
+
+`N8N` `Docker` `Docker Compose` `JavaScript` `SQLite`  `Webhook` `AI Agent` `LLM`  
+`Cloudflared` `Ngrok` `Tunneling` `Reverse Proxy`
+
+---
+
+### 📙 [Week 3 – Trắc nghiệm & Kiến trúc Phần mềm](Week3%20-%20TracNghiem/README.md)
+
+> **Mục tiêu**: Ôn tập và kiểm tra kiến thức về kiến trúc phần mềm hiện đại, từ Monolithic đến Microservices.
+
+#### 📚 Nội dung kiến thức
+
+**Các kiểu kiến trúc phần mềm**
+
+| Kiến trúc | Đặc điểm | Phù hợp khi |
+|-----------|----------|-------------|
+| **Monolithic** | Toàn bộ trong một khối | Ứng dụng nhỏ, đơn giản |
+| **Modular Monolithic** | Phân module trong một khối | Team nhỏ, cần tổ chức tốt |
+| **Microservices** | Dịch vụ nhỏ độc lập | Hệ thống lớn, scale cao |
+
+**Nguyên tắc thiết kế cốt lõi**
+- **SOLID** – Nguyên lý thiết kế hướng đối tượng
+- **KISS** – Giữ đơn giản tối đa
+- **YAGNI** – Chỉ làm những gì thực sự cần
+- **SoC** – Phân tách trách nhiệm rõ ràng
+
+**Patterns & Công nghệ nâng cao**
+- **CQRS** – Tách biệt luồng đọc/ghi
+- **Event Sourcing** – Lưu trạng thái bằng sự kiện
+- **Saga Pattern** – Giao dịch phân tán
+- **Circuit Breaker** – Chống lỗi lan rộng
+- **Kafka / RabbitMQ** – Message broker
+- **Redis** – Caching phân tán
+- **Prometheus + Grafana** – Monitoring & Observability
+
+#### 🛠️ Công cụ & Công nghệ
+`Microservices` `Docker` `Kafka` `Redis` `gRPC` `REST` `CQRS` `Saga` `Prometheus` `Grafana`
 
 ---    
 
