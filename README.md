@@ -236,7 +236,7 @@ docker-compose up -d
 ---
 
 
-### 📕 Week 4 – CSLT GenAI & Lab thực hành
+### 📕 [Week 4 – CSLT GenAI & Lab thực hành](Week4-CSLT-GENAI/README.md)
 
 > **Mục tiêu**: Hệ thống hóa cơ sở lý thuyết về GenAI trong lập trình và thực hành trực tiếp với OpenAI API, GitHub Copilot và Prompt Engineering.
 
