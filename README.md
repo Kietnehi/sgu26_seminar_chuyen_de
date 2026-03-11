@@ -68,6 +68,14 @@ Seminar chuyên đề/
 ├── 📁 Week3 - TracNghiem/                ← Tuần 3: Trắc nghiệm & Kiến trúc PM
 │   ├── 📄 BT03_TRUONGPHUKIET-3122411109.docx ← Bài tập trắc nghiệm nộp bài
 │   └── 📄 README.md                      ← Tóm tắt kiến trúc phần mềm
+├── 📁 Week4-CSLT-GENAI/                  ← Tuần 4: Cơ sở lý thuyết & Lab GenAI
+│   ├── 📄 2025 - Supercharged Coding with GenAI - Packt.pdf ← Tài liệu chính
+│   ├── 📁 Lab_3122411109_TruongPhuKiet/  ← Bài lab cá nhân theo chương
+│   │   ├── 📁 lab2/                      ← Lab OpenAI API cơ bản
+│   │   ├── 📁 lab3/                      ← Lab GitHub Copilot thực hành
+│   │   ├── 📁 lab4/                      ← Lab Prompt Engineering
+│   │   └── 📁 lab5/                      ← Lab Prompting với API/Copilot
+│   └── 📁 Supercharged-Coding-with-Gen-AI/ ← Source code tham chiếu theo chương
 ```
 
 > 📌 *Lưu ý: Một số file có đuôi `.docx`, `.pdf` có thể thay đổi tùy theo phiên bản nộp bài.*
@@ -92,6 +100,7 @@ Mục tiêu của học phần là giúp sinh viên tiếp cận và thực hàn
 | Week 1 | Vibe Coding với GitHub Copilot | Python, FastAPI, React, Java, .NET, Docker | ✅ Hoàn thành |
 | Week 2 | N8N Workflow Automation & AI Agent | N8N, Docker, JavaScript, AI Prompt | ✅ Hoàn thành |
 | Week 3 | Trắc nghiệm & Kiến trúc phần mềm | Microservices, SOLID, CQRS, Kafka | ✅ Hoàn thành |
+| Week 4 | CSLT GenAI & Lab thực hành | OpenAI API, GitHub Copilot, Prompt Engineering, Python | ✅ Hoàn thành |
 
 ---
 
@@ -224,8 +233,29 @@ docker-compose up -d
 #### 🛠️ Công cụ & Công nghệ
 `Microservices` `Docker` `Kafka` `Redis` `gRPC` `REST` `CQRS` `Saga` `Prometheus` `Grafana`
 
----    
+---
 
+
+### 📕 Week 4 – CSLT GenAI & Lab thực hành
+
+> **Mục tiêu**: Hệ thống hóa cơ sở lý thuyết về GenAI trong lập trình và thực hành trực tiếp với OpenAI API, GitHub Copilot và Prompt Engineering.
+
+#### 📚 Nội dung chính
+- Tóm tắt kiến thức và thực hành theo từng chương trong giáo trình **Supercharged Coding with GenAI**
+- Thực hành OpenAI API từ gọi chat cơ bản đến tinh chỉnh tham số
+- Thực hành GitHub Copilot trên IDE (completion, chat, fix, explain)
+- Áp dụng phương pháp viết prompt theo chuẩn 5S để tăng chất lượng đầu ra mã nguồn
+
+#### 🧪 Cấu trúc lab
+- `lab2`: Khởi đầu với OpenAI API
+- `lab3`: GitHub Copilot với PyCharm, VS Code và Notebook
+- `lab4`: Prompt Engineering với ChatGPT
+- `lab5`: Prompt Engineering với OpenAI API và Copilot
+
+#### 🛠️ Công cụ & Công nghệ
+`OpenAI API` `GitHub Copilot` `Python` `Prompt Engineering` `Jupyter Notebook` `VS Code` `PyCharm`
+
+---
  
 
 ## 🔗 Author's Github
