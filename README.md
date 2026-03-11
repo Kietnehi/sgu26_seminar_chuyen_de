@@ -131,7 +131,7 @@ Xây dựng một **Micro Social Media App** cho tập đoàn bán lẻ **Contos
 `GitHub Copilot` `Python` `FastAPI` `Node.js` `React` `Java` `Spring Boot` `C#` `.NET 9` `Blazor` `Docker`
 
 ---
-## 📘 Week 2 – N8N Workflow Automation & AI Agent
+## 📘 [Week 2 – N8N Workflow Automation & AI Agent](Week2%20-%20N8N/README.md)
 
 > **Mục tiêu**: Xây dựng và vận hành các workflow tự động hóa thực tế bằng N8N, tích hợp AI Agent để xử lý thông minh.
 
