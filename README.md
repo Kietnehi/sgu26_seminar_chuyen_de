@@ -76,6 +76,11 @@ Seminar chuyên đề/
 │   │   ├── 📁 lab4/                      ← Lab Prompt Engineering
 │   │   └── 📁 lab5/                      ← Lab Prompting với API/Copilot
 │   └── 📁 Supercharged-Coding-with-Gen-AI/ ← Source code tham chiếu theo chương
+├── 📁 Week5-AdvCodingGenAI/              ← Tuần 5: Advanced Coding with GenAI
+│   ├── 📄 README.md                      ← Báo cáo tổng quan tuần 5
+│   ├── 📁 docs/                          ← Tài liệu chương 6 & 7
+│   └── 📁 Lab_3122411109_TruongPhuKiet/
+│       └── 📁 lab10/                     ← Flask API + prompt refactoring
 ```
 
 > 📌 *Lưu ý: Một số file có đuôi `.docx`, `.pdf` có thể thay đổi tùy theo phiên bản nộp bài.*
@@ -101,6 +106,7 @@ Mục tiêu của học phần là giúp sinh viên tiếp cận và thực hàn
 | Week 2 | N8N Workflow Automation & AI Agent | N8N, Docker, JavaScript, AI Prompt | ✅ Hoàn thành |
 | Week 3 | Trắc nghiệm & Kiến trúc phần mềm | Microservices, SOLID, CQRS, Kafka | ✅ Hoàn thành |
 | Week 4 | CSLT GenAI & Lab thực hành | OpenAI API, GitHub Copilot, Prompt Engineering, Python | ✅ Hoàn thành |
+| Week 5 | Advanced Coding with GenAI | Flask, NumPy, OpenAI API, GitHub Copilot, Prompt Engineering | ✅ Hoàn thành |
 
 ---
 
@@ -256,6 +262,27 @@ docker-compose up -d
 `OpenAI API` `GitHub Copilot` `Python` `Prompt Engineering` `Jupyter Notebook` `VS Code` `PyCharm`
 
 ---
+
+### 📒 [Week 5 – Advanced Coding with GenAI](Week5-AdvCodingGenAI/README.md)
+
+> **Mục tiêu**: Thực nghiệm quy trình refactor mã Python với GenAI theo hướng có thể lặp lại và đo lường được.
+
+#### 📚 Nội dung chính
+- Xây dựng Flask API tính khoảng cách L1/L2 giữa hai ma trận.
+- Xác định code smell ở phần L2 dùng nested loop thủ công.
+- Thiết kế 3 chiến lược prompt: Baseline, Performance-targeted, Chain-of-Thought.
+- So sánh kết quả từ 3 kênh: ChatGPT, GitHub Copilot, OpenAI API script.
+
+#### 🧪 Thành phần thực hành
+- `app.py`: API endpoint `POST /distances`.
+- `prompts/`: Bộ prompt và script tự động gọi OpenAI API.
+- `image/`: Ảnh bằng chứng cho từng kịch bản refactor.
+- `docs/`: Tài liệu tổng hợp chương 6 và 7.
+
+#### 🛠️ Công cụ & Công nghệ
+`Flask` `NumPy` `OpenAI API` `GitHub Copilot` `Prompt Engineering` `Docker`
+
+---
  
 
 ## 🔗 Author's Github
@@ -302,8 +329,6 @@ docker-compose up -d
 <br/>
 
 <h3>📘 SGU26 – Seminar Course</h3>
-
-</h3>
 <p align="center">
   <a href="https://github.com/Kietnehi/sgu26_seminar_chuyen_de">
     <img src="https://img.shields.io/github/stars/Kietnehi/sgu26_seminar_chuyen_de?style=for-the-badge&color=yellow" alt="Stars"/>
