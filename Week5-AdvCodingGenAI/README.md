@@ -80,13 +80,15 @@ Week5-AdvCodingGenAI/
         ├── Dockerfile            # Container hóa ứng dụng (python:3.10-slim)
         ├── requirements.txt      # Dependencies: flask==3.1.0, pandas==2.2.3
         ├── README.md             # Hướng dẫn chạy ngắn gọn cho lab10
+        ├── __pycache__/          # Python bytecode cache (auto-generated)
         │
         ├── prompts/              # Hệ thống prompt và script AI
         │   ├── refactor_prompt_baseline_chatgpt.txt      # Prompt baseline
         │   ├── performance_refactoring_chatgpt.txt       # Prompt performance
         │   ├── cot_chatgpt.txt                           # Prompt Chain-of-Thought
         │   ├── performance_refactoring_openai.py         # Script gọi OpenAI API
-        │   └── cot_copilot.py                            # Mẫu refactor từ Copilot
+        │   ├── cot_copilot.py                            # Mẫu refactor từ Copilot
+        │   └── __pycache__/                              # Python bytecode cache
         │
         └── image/                # Ảnh chụp bằng chứng thực nghiệm (13 ảnh)
             ├── prompt_cot.png
@@ -169,21 +171,25 @@ POST /distances
 | 3b | Tính L2 (Euclidean) | Vòng lặp 2 tầng thủ công — **chưa vectorized** (mục tiêu refactor) |
 | 4 | Trả kết quả | `jsonify({"distance": dist})` |
 
-**Hàm `get_euclidean_distance(a, b)`** — hàm helper tính L2 bằng nested loop:
+**Đoạn code L2 trong `calculate_distance()`** — tính Euclidean bằng nested loop (mục tiêu refactor):
 
 ```python
-def get_euclidean_distance(a, b):
+elif dist_type == "L2":
+    a = data.get("df1")
+    b = data.get("df2")
     dist_2 = 0
     for i in range(len(a)):
         for j in range(len(a[i])):
             dist_2 += (a[i][j] - b[i][j]) ** 2
-    return dist_2 ** 0.5
+    dist = dist_2 ** 0.5
+    return jsonify({"distance": dist})
 ```
 
 > **Tại sao đoạn này là mục tiêu refactor?**
 > - Vòng lặp Python thuần rất chậm với ma trận lớn.
 > - NumPy có thể thay thế bằng một dòng: `np.sqrt(np.sum((a - b) ** 2))`.
 > - Đây là ví dụ điển hình của vectorization — thay loop bằng phép toán ma trận.
+> - Code L1 đã dùng NumPy vectorized (`np.sum(np.abs(a - b))`), nhưng L2 chưa — tạo sự không nhất quán.
 
 ---
 
@@ -196,13 +202,16 @@ def get_euclidean_distance(a, b):
 ```
 CONTEXT: You are provided with a Python function enclosed with {{{ FUNCTION }}}.
 TASK: Refactor the function.
-FUNCTION: {{{ <toàn bộ code calculate_distance> }}}
+FUNCTION: {{{ <toàn bộ code calculate_distance với shape check + else handler> }}}
 REFACTORED:
 ```
 
 - **Đặc điểm:** Không ràng buộc gì, để AI tự quyết cách refactor.
 - **Mục đích:** Làm mốc so sánh (control group) — quan sát AI refactor ở mức nào khi prompt mơ hồ.
-- **Phiên bản code trong prompt:** Có thêm kiểm tra `shape` và xử lý `else` trả lỗi `"Invalid distance type"`.
+- **Phiên bản code trong prompt:** Sử dụng phiên bản `app.py` đã cải tiến với:
+  - Kiểm tra `np.asarray(a).shape != np.asarray(b).shape` → trả lỗi `"Matrices must have the same shape"`
+  - `else` handler trả lỗi `"Invalid distance type"`
+  - L2 dùng `np.sqrt(dist)` thay vì `dist ** 0.5`
 
 #### B) Performance Prompt (`performance_refactoring_chatgpt.txt`)
 
@@ -212,11 +221,29 @@ CONTEXT: You are provided with:
 2. Lines to be refactored enclosed with {{{ OLD }}}
 3. A library to be used in the new code enclosed with {{{ LIBRARY }}}
 TASK: Return a new implementation for the old lines using the specified library.
+
+FUNCTION: {{{ def get_euclidean_dist(a, b):
+    print("Info: computing L2 distance...")
+    dist_2 = 0
+    for i in range(len(a)):
+        for j in range(len(a[i])):
+            dist_2 += (a[i][j] - b[i][j]) ** 2
+    return np.sqrt(dist_2) }}}
+
+OLD: {{{     dist_2 = 0
+    for i in range(len(a)):
+        for j in range(len(a[i])):
+            dist_2 += (a[i][j] - b[i][j]) ** 2
+    return np.sqrt(dist_2)  }}}
+
+LIBRARY: {{{ NumPy }}}
+
+REFACTORED CODE:
 ```
 
 Ba vùng được tách rõ:
-- **FUNCTION:** Ngữ cảnh đầy đủ của hàm `get_euclidean_dist`.
-- **OLD:** Chính xác đoạn nested loop cần thay thế.
+- **FUNCTION:** Hàm `get_euclidean_dist(a, b)` — ngữ cảnh đầy đủ bao gồm cả `print()` debug.
+- **OLD:** Chính xác đoạn nested loop cần thay thế (không bao gồm `print()`).
 - **LIBRARY:** `NumPy` — bắt buộc dùng thư viện này.
 
 - **Đặc điểm:** Giới hạn phạm vi sửa, giảm nguy cơ AI sửa lan sang phần không liên quan.
@@ -225,18 +252,29 @@ Ba vùng được tách rõ:
 #### C) Chain-of-Thought Prompt (`cot_chatgpt.txt`)
 
 ```
-CONTEXT: You are provided with
-1. Python function enclosed with {{{ FUNCTION }}} with calls to missing implementations.
-2. Old implementation enclosed with {{{ OLD }}} for reference.
-TASK: implement the missing functions.
+CONTEXT: You are provided with 
+1. Python function enclosed with {{{ FUNCTION }}} with calls to missing implementations. 
+2. Old implementation enclosed with {{{ OLD }}} for reference. 
+TASK: implement the missing functions. 
+
+FUNCTION: {{{@app.route("/distances", methods=["POST"]) 
+def calculate_distance(): 
+    a, b, dist_type = parse_request_parameters(request) 
+    dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type) 
+    dist = dist_func(a, b) 
+    return jsonify({"distance": dist})}}}
+
+OLD: {{{ <toàn bộ code app.py gốc với shape check + else handler> }}}
+
+CODE:
 ```
 
 - **FUNCTION:** Một phiên bản mới của `calculate_distance` đã được tách thành các hàm con:
-  - `parse_request_parameters(request)`
-  - `get_manhattan_dist(a, b)`
-  - `get_euclidean_dist(a, b)`
-  - Dispatch bằng dict: `{"L1": func, "L2": func}.get(dist_type)`
-- **OLD:** Code gốc monolithic để AI tham chiếu.
+  - `parse_request_parameters(request)` — parse JSON → numpy arrays + dist_type
+  - `get_manhattan_dist(a, b)` — tính L1
+  - `get_euclidean_dist(a, b)` — tính L2
+  - Dispatch bằng dict: `{"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type)`
+- **OLD:** Code gốc monolithic (có shape check + else handler) để AI tham chiếu.
 
 - **Đặc điểm:** Kiểm tra khả năng AI hiểu cấu trúc mới và điền implementation cho từng hàm con.
 - **Mục đích:** Đánh giá AI trong việc tái cấu trúc chương trình (decomposition).
@@ -277,11 +315,36 @@ TASK: implement the missing functions.
 Đây là phiên bản `app.py` đã được refactor theo kiểu Chain-of-Thought, lấy cảm hứng/hỗ trợ từ GitHub Copilot:
 
 ```python
-# Tách thành 4 hàm rõ ràng:
-parse_request_parameters(request)   # Parse JSON → numpy arrays + dist_type
-get_manhattan_dist(a, b)            # L1: np.sum(np.abs(a - b))
-get_euclidean_dist(a, b)            # L2: vẫn dùng loop (chưa vectorize)
-calculate_distance()                # Route handler: dispatch bằng dict mapping
+import numpy as np
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route("/distances", methods=["POST"]) 
+def calculate_distance(): 
+    a, b, dist_type = parse_request_parameters(request) 
+    dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type) 
+    dist = dist_func(a, b) 
+    return jsonify({"distance": dist}) 
+
+def parse_request_parameters(request): 
+    data = request.get_json() 
+    a = np.array(data.get("df1")) 
+    b = np.array(data.get("df2")) 
+    dist_type = data.get("distance") 
+    return a, b, dist_type 
+
+def get_manhattan_dist(a, b): 
+    print("Info: computing L1 distance...") 
+    return np.sum(np.abs(a - b)) 
+
+def get_euclidean_dist(a, b): 
+    print("Info: computing L2 distance...") 
+    dist_2 = 0 
+    for i in range(len(a)): 
+        for j in range(len(a[i])): 
+            dist_2 += (a[i][j] - b[i][j]) ** 2 
+    return np.sqrt(dist_2)
 ```
 
 **So sánh trước/sau refactor:**
@@ -293,6 +356,7 @@ calculate_distance()                # Route handler: dispatch bằng dict mappin
 | Parse input | Lặp lại trong mỗi nhánh if | Tách riêng `parse_request_parameters` |
 | Testability | Khó unit test | Mỗi hàm test độc lập được |
 | L2 vectorized? | Chưa | Chưa (vẫn dùng loop) |
+| Input type | List/array từ JSON | Chuyển sang `np.array` ngay khi parse |
 
 ---
 
@@ -306,6 +370,16 @@ calculate_distance()                # Route handler: dispatch bằng dict mappin
 | pip | Đi kèm Python |
 | Docker (tùy chọn) | >= 20.x |
 | OpenAI API key (tùy chọn) | Để chạy script `performance_refactoring_openai.py` |
+
+**Dependencies chính:**
+
+| Package | Version | Mục đích |
+|---------|---------|----------|
+| flask | 3.1.0 | Web framework cho REST API |
+| pandas | 2.2.3 | Xử lý dữ liệu (import trong app.py) |
+| numpy | (cần cài thêm) | Vectorized tính toán khoảng cách |
+| openai | (cần cài thêm) | Gọi OpenAI API cho script tự động |
+| python-dotenv | (cần cài thêm) | Đọc biến môi trường từ .env |
 
 ### 5.2 Chạy Flask API local
 
@@ -415,9 +489,12 @@ Tính khoảng cách giữa hai ma trận.
 
 | Trường hợp | Status | Body |
 |------------|--------|------|
-| Thành công | 200 | `{"distance": 7.0}` |
+| Thành công L1 | 200 | `{"distance": 7.0}` |
+| Thành công L2 | 200 | `{"distance": 3.872983346207417}` |
 | Loại distance không hợp lệ | 200 | Không có xử lý (code hiện tại trả `None`) |
 | df1/df2 khác shape | 200 | Không có xử lý (code hiện tại sẽ lỗi runtime) |
+
+> **Lưu ý:** Code `app.py` gốc chưa có input validation. Các prompt baseline và CoT sử dụng phiên bản cải tiến có shape check và error handler.
 
 **Công thức toán:**
 
