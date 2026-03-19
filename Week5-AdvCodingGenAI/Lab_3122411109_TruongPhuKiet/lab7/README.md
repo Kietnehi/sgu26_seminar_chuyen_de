@@ -1,19 +1,27 @@
-# Manhattan Distance API
+# API Tính Manhattan Distance
 
-A microservice that calculates the Manhattan distance between two DataFrames provided as JSON input.
+Một microservice tính khoảng cách Manhattan giữa hai DataFrame được truyền vào dưới dạng JSON.
+
+Lưu ý tương thích: dự án hỗ trợ Python 3.10+ và tự chọn phiên bản `pandas` phù hợp theo phiên bản Python.
 
 
-## Running the app
-In your terminal, navigate to the `ch7` directory and run the following command:
+## Chạy ứng dụng
+Trong terminal, di chuyển vào thư mục `ch7` và chạy lệnh sau:
+
+```bash
+pip install -r requirements.txt
+```
+
+Sau đó chạy ứng dụng:
 
 ```bash
 python app.py
 ```
 
-This starts a Flask server on http://localhost:5000
+Lệnh này sẽ khởi động Flask server tại http://localhost:5000
 
-### Sample request
-You can test the API using `curl` or any HTTP client. Here's an example using `curl`:
+### Ví dụ request
+Bạn có thể kiểm tra API bằng `curl` hoặc bất kỳ HTTP client nào. Ví dụ với `curl`:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/manhattan \
@@ -21,31 +29,74 @@ curl -X POST http://127.0.0.1:5000/manhattan \
   -d '{"df1": [[1, 2], [3, 4]], "df2": [[2, 0], [1, 3]]}'
 ```
 
-### Sample response
+### Ví dụ response
 
 >{
-  "distance": 7.0
+  "distance": 6.0
 }
 
-## Running with Docker
+## Xử lý lỗi
 
-To run the application in a Docker container, follow these steps:
-build the Docker image:
+API hiện đã có kiểm tra dữ liệu đầu vào và trả lỗi rõ ràng ở mã `400` cho các trường hợp phổ biến:
+
+- Thiếu body JSON hoặc JSON không hợp lệ
+- Thiếu khóa `df1` hoặc `df2`
+- `df1`/`df2` không phải mảng JSON
+- Hai DataFrame khác kích thước
+- Dữ liệu không phải kiểu số
+
+Ví dụ phản hồi lỗi:
+
+```json
+{
+  "error": "JSON body must contain 'df1' and 'df2'."
+}
+```
+
+## Logging
+
+Ứng dụng đã bật logging ở mức `INFO` và ghi lại:
+
+- Kích thước dữ liệu đầu vào (`df1.shape`, `df2.shape`)
+- Kết quả khoảng cách Manhattan sau khi tính xong
+- Cảnh báo khi validation thất bại
+- Stack trace cho lỗi không mong đợi
+
+Bạn có thể xem log trực tiếp trên terminal khi chạy `python app.py`.
+
+## Chạy test
+
+Chạy toàn bộ test bằng `unittest`:
+
+```bash
+py -3 -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Bao gồm:
+
+- Test hàm `get_manhattan_distance`
+- Test API `/manhattan` (tự động skip nếu môi trường chưa cài `flask`)
+
+## Chạy với Docker
+
+Để chạy ứng dụng trong Docker container, thực hiện các bước sau.
+
+Build Docker image:
 
 ```bash
 docker build -t manhattan-distance-api .
 ```
 
-Run the Docker container:
+Chạy Docker container:
 
 ```bash
 docker run -p 5000:5000 manhattan-distance-api
 ```
 
-You can then access the API at http://127.0.0.1:5000
+Sau đó bạn có thể truy cập API tại http://127.0.0.1:5000
 
-# Todos
-- [ ] Add test cases
-- [ ] Add logging
-- [ ] Add error handling
-- [ ] Add documentation
+# Công việc cần bổ sung
+- [x] Thêm test cases
+- [x] Thêm logging
+- [x] Thêm xử lý lỗi
+- [x] Thêm tài liệu hướng dẫn
