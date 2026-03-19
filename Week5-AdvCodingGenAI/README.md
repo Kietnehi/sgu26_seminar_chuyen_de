@@ -1,631 +1,591 @@
-# Week5-AdvCodingGenAI
+# 🚀 Week5-AdvCodingGenAI: Hành Trình Thực Nghiệm GenAI Nâng Cao
 
-> **Sinh viên:** Truong Phu Kiet — **MSSV:** 3122411109  
-> **Môn học:** Seminar chuyên đề — **Tuần 5:** Advanced Coding with GenAI  
-> **Tài liệu tham khảo:** *2025 - Supercharged Coding with GenAI* (Packt) — Chương 6 & 7
-
----
-
-## Mục lục
-
-1. [Tổng quan dự án](#1-tổng-quan-dự-án)
-2. [Cấu trúc thư mục](#2-cấu-trúc-thư-mục)
-3. [Kiến trúc hệ thống](#3-kiến-trúc-hệ-thống)
-4. [Chi tiết từng thành phần](#4-chi-tiết-từng-thành-phần)
-   - [4.1 Flask API (app.py)](#41-flask-api-apppy)
-   - [4.2 Hệ thống Prompt](#42-hệ-thống-prompt)
-   - [4.3 Script tự động hóa OpenAI API](#43-script-tự-động-hóa-openai-api)
-   - [4.4 Mẫu refactor Copilot (cot_copilot.py)](#44-mẫu-refactor-copilot-cot_copilotpy)
-5. [Hướng dẫn cài đặt và chạy](#5-hướng-dẫn-cài-đặt-và-chạy)
-   - [5.1 Yêu cầu hệ thống](#51-yêu-cầu-hệ-thống)
-   - [5.2 Chạy Flask API local](#52-chạy-flask-api-local)
-   - [5.3 Chạy bằng Docker](#53-chạy-bằng-docker)
-   - [5.4 Chạy script gọi OpenAI API](#54-chạy-script-gọi-openai-api)
-6. [API Reference](#6-api-reference)
-7. [Quy trình thực nghiệm](#7-quy-trình-thực-nghiệm)
-8. [Bộ ảnh bằng chứng thực nghiệm](#8-bộ-ảnh-bằng-chứng-thực-nghiệm)
-9. [Đánh giá kết quả và bài học](#9-đánh-giá-kết-quả-và-bài-học)
-10. [Đề xuất cải tiến](#10-đề-xuất-cải-tiến)
+> **👨‍🎓 Sinh viên:** Trương Phú Kiệt - **🎓 MSSV:** 3122411109  
+> **📚 Môn học:** Seminar chuyên đề - **📅 Tuần 5:** Advanced Coding with GenAI  
+> **🔄 Phạm vi:** Tổng hợp tài liệu và thực hành từ **Chapter 6 đến Chapter 11**, bao gồm đầy đủ `lab6` đến `lab11`.
 
 ---
 
-## 🧩 1. Tổng quan dự án
+## 📖 Mục lục nhanh
 
-### 📋 Mục tiêu:
+| 📌 Mục | 🎯 Nội dung |
+|--------|-------------|
+| [1. Tổng quan](#1-tổng-quan) | Toàn cảnh cụm thực nghiệm tuần 5 |
+| [2. Cấu trúc thư mục](#2-cấu-trúc-thư-mục) | Cây thư mục và vai trò từng thành phần |
+| [3. Tài liệu học tập](#3-tài-liệu-học-tập) | Hệ thống tài liệu Chapter 6-11 |
+| [4. Tóm tắt các lab](#4-tóm-tắt-các-lab) | Bảng tổng hợp lab6 đến lab11 |
+| [5. Chi tiết từng lab](#5-chi-tiết-từng-lab) | Mục tiêu, thành phần và hiện trạng từng lab |
+| [6. Hướng dẫn chạy nhanh](#6-hướng-dẫn-chạy-nhanh) | Các lệnh chạy cơ bản cho từng lab |
+| [7. Bộ ảnh bằng chứng](#7-bộ-ảnh-bằng-chứng) | 29 ảnh minh chứng thực nghiệm |
+| [8. Đánh giá hiện trạng](#8-đánh-giá-hiện-trạng) | Điểm tốt, hạn chế và nhận xét khi review |
+| [9. Đề xuất cải tiến](#9-đề-xuất-cải-tiến) | Hướng mở rộng và hoàn thiện tiếp theo |
+| [10. Kết luận](#10-kết-luận) | Tổng kết giá trị của Week 5 |
 
-Dự án thực hành **GenAI (ChatGPT, GitHub Copilot, OpenAI API)** để **refactor và tối ưu mã Python** theo quy trình kỹ thuật có thể lặp lại, đo đạc và so sánh.
+---
 
-**Bài toán cốt lõi:** Một Flask REST API tính khoảng cách (L1 Manhattan, L2 Euclidean) giữa hai ma trận. Hàm tính L2 cố ý viết bằng vòng lặp thủ công (nested loop) — đây là "code smell" dùng làm mục tiêu refactor.
+## 1. Tổng quan
 
-### Quy trình thực nghiệm
+`Week5-AdvCodingGenAI/` hiện không còn chỉ là một bài thực hành refactor đơn lẻ, mà đã phát triển thành một **cụm thực nghiệm GenAI tương đối hoàn chỉnh** trong cùng một workspace.
 
-```
-Mã gốc (code smell) --> Thiết kế prompt --> Gửi cho AI --> Nhận kết quả refactor --> So sánh & đánh giá
-```
+Tuần 5 tập trung vào nhiều hướng ứng dụng quan trọng của GenAI trong lập trình:
 
-### Ba chiến lược prompt được so sánh
+- ✅ **Giải thích mã nguồn** và hỗ trợ hiểu code
+- ✅ **Gỡ lỗi bằng prompt** và phân tích lỗi theo ngữ cảnh
+- ✅ **Sinh mã theo nhiều chiến lược** khác nhau
+- ✅ **So sánh các kỹ thuật prompting** như Baseline, CoT, Chaining
+- ✅ **Refactor API Flask** bằng GenAI theo hướng tối ưu hóa
+- ✅ **Chuẩn bị dữ liệu fine-tuning** và chuyển đổi dataset
 
-| # | Chiến lược | File prompt | Mô tả |
-|---|-----------|-------------|-------|
-| 1 | **Baseline** | `refactor_prompt_baseline_chatgpt.txt` | Prompt tối giản: "Refactor the function" — làm mốc so sánh |
-| 2 | **Performance-targeted** | `performance_refactoring_chatgpt.txt` | Chỉ rõ đoạn code cần sửa + thư viện bắt buộc (NumPy) |
-| 3 | **Chain-of-Thought (CoT)** | `cot_chatgpt.txt` | Cung cấp cấu trúc hàm mới, yêu cầu AI điền implementation |
+### 🧭 Ba lớp nội dung chính của Week 5
 
-### Ba công cụ AI được so sánh
+| Lớp nội dung | Vai trò | Thành phần đại diện |
+|-------------|---------|---------------------|
+| **Lý thuyết** | Hệ thống hóa kiến thức từ sách | `docs/`, file PDF giáo trình |
+| **Thực hành** | Triển khai bài lab theo từng chủ đề | `lab6` → `lab11` |
+| **Minh chứng** | Lưu bằng chứng thực nghiệm trực quan | `lab9/image/`, `lab10/image/`, `lab11/image/` |
 
-| Công cụ | Cách sử dụng | Ưu điểm |
-|---------|-------------|---------|
-| **ChatGPT** | Copy-paste prompt vào giao diện chat | Linh hoạt, giải thích chi tiết |
-| **GitHub Copilot** | Dùng trực tiếp trong IDE (VS Code) | Tích hợp context dự án, gợi ý inline |
-| **OpenAI API** | Gọi qua script Python tự động | Lặp lại được, scriptable, đổi model dễ |
+### 🎯 Mục tiêu xuyên suốt
+
+Week 5 thể hiện cách tiếp cận GenAI theo hướng **kỹ sư phần mềm**:
+
+- có bài toán cụ thể
+- có prompt hoặc cấu trúc thực nghiệm rõ ràng
+- có mã nguồn đầu vào và đầu ra
+- có bằng chứng chụp màn hình
+- có phần đối chiếu, đánh giá và rút kinh nghiệm
 
 ---
 
 ## 2. Cấu trúc thư mục
 
-```
+```text
 Week5-AdvCodingGenAI/
 │
-├── .env                          # Biến môi trường (OPENAI_API_KEY) — KHÔNG commit
-├── .gitignore                    # Loại trừ .env, node_modules, dist, build
-├── README.md                     # File này — tài liệu tổng quan dự án
+├── .env
+├── .gitignore
+├── 2025 - Supercharged Coding with GenAI - Packt.pdf
+├── README.md
 │
-├── 2025 - Supercharged Coding with GenAI - Packt.pdf   # Sách tham khảo
 ├── docs/
-│   └── Chapter 6 + 7.docx       # Tài liệu tổng hợp kiến thức chương 6 & 7
+│   ├── Báo-cáo-tổng-Chapter-6-11.docx
+│   ├── Chapter 6 + 7.docx
+│   ├── Chapter-8.docx
+│   ├── Chapter-9.docx
+│   ├── Chapter 10.docx
+│   └── Chapter 11.docx
 │
-└── Lab_3122411109_TruongPhuKiet/
-    └── lab10/                    # === THƯ MỤC CHÍNH CỦA BÀI THỰC HÀNH ===
-        ├── app.py                # Flask API chính (endpoint /distances)
-        ├── Dockerfile            # Container hóa ứng dụng (python:3.10-slim)
-        ├── requirements.txt      # Dependencies: flask==3.1.0, pandas==2.2.3
-        ├── README.md             # Hướng dẫn chạy ngắn gọn cho lab10
-        ├── __pycache__/          # Python bytecode cache (auto-generated)
-        │
-        ├── prompts/              # Hệ thống prompt và script AI
-        │   ├── refactor_prompt_baseline_chatgpt.txt      # Prompt baseline
-        │   ├── performance_refactoring_chatgpt.txt       # Prompt performance
-        │   ├── cot_chatgpt.txt                           # Prompt Chain-of-Thought
-        │   ├── performance_refactoring_openai.py         # Script gọi OpenAI API
-        │   ├── cot_copilot.py                            # Mẫu refactor từ Copilot
-        │   └── __pycache__/                              # Python bytecode cache
-        │
-        └── image/                # Ảnh chụp bằng chứng thực nghiệm (13 ảnh)
-            ├── prompt_cot.png
-            ├── prompt_performance_refactoring.png
-            ├── refactor_prompt_baseline.png
-            ├── chatgpt_suggest_refactoring.png
-            ├── result_refactoring_github_copilot.png
-            ├── weak_refactoring_github_copilot.png
-            ├── copilot_vectorize_refactor.png
-            ├── Cot_refactoring_github_copilot.png
-            ├── Cot_refactoring_implement_github_copilot.png
-            ├── limitation_refactor_tool.png
-            ├── rename_tool.png
-            ├── output_performance_chatgpt.png
-            └── output_performance_openai_api.png
+├── Lab_3122411109_TruongPhuKiet/
+│   ├── lab6/
+│   │   └── generate_statistical_text.ipynb
+│   ├── lab7/
+│   │   ├── app.py
+│   │   ├── Dockerfile
+│   │   ├── README.md
+│   │   ├── requirements.txt
+│   │   ├── prompts/
+│   │   └── src/
+│   ├── lab8/
+│   │   └── code_samples/
+│   ├── lab9/
+│   │   ├── README.md
+│   │   ├── lab91_baseline.py
+│   │   ├── lab91_baseline_result.txt
+│   │   ├── lab92_copilot_baseline.py
+│   │   ├── lab93_cot.py
+│   │   ├── lab94_naive_chaining.py
+│   │   ├── lab95_selective_chaining.py
+│   │   ├── lab96_comparison.py
+│   │   └── image/
+│   ├── lab10/
+│   │   ├── app.py
+│   │   ├── Dockerfile
+│   │   ├── README.md
+│   │   ├── requirements.txt
+│   │   ├── prompts/
+│   │   └── image/
+│   └── lab11/
+│       ├── convert.py
+│       ├── data_gemini.json
+│       ├── fine_tuning.jsonl
+│       ├── train_json.jsonl
+│       ├── lab11_base.py
+│       ├── lab11_compare_base.py
+│       ├── lab11_compare_fine-tuned.py
+│       ├── lab11_fine-tuned.py
+│       ├── lab11_strategy.py
+│       └── image/
+│
+└── Supercharged-Coding-with-Gen-AI/
+    ├── Appendix/
+    ├── ch2/ ... ch15/
+    ├── LICENSE
+    ├── README.md
+    └── requirements.txt
 ```
 
----
+### 📌 Ý nghĩa từng khu vực
 
-## 3. Kiến trúc hệ thống
-
-```
-                         ┌─────────────────────────────────┐
-                         │        Client (curl/Postman)     │
-                         └──────────────┬──────────────────┘
-                                        │ POST /distances
-                                        │ JSON body
-                                        ▼
-                         ┌─────────────────────────────────┐
-                         │     Flask API  (app.py:5000)     │
-                         │                                  │
-                         │  1. Parse JSON body              │
-                         │  2. Kiểm tra dist_type           │
-                         │     ├─ "L1" → NumPy vectorized   │
-                         │     └─ "L2" → Nested loop (*)    │
-                         │  3. Trả JSON {"distance": ...}   │
-                         └─────────────────────────────────┘
-                                        │
-                         (*) Đây là đoạn code cần refactor
-                                        │
-              ┌─────────────────────────┼─────────────────────────┐
-              ▼                         ▼                         ▼
-   ┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
-   │ Prompt Baseline   │    │ Prompt Perf.      │    │ Prompt CoT       │
-   │ (ChatGPT)        │    │ (ChatGPT/API)     │    │ (ChatGPT/Copilot)│
-   │                   │    │                   │    │                   │
-   │ "Refactor the     │    │ Chỉ rõ OLD lines  │    │ Cung cấp cấu trúc│
-   │  function"        │    │ + LIBRARY: NumPy  │    │ hàm mới, AI điền │
-   └──────────────────┘    └──────────────────┘    └──────────────────┘
-              │                         │                         │
-              ▼                         ▼                         ▼
-        Kết quả refactor       Kết quả refactor        Kết quả refactor
-        (ảnh minh chứng)       (ảnh + script output)   (ảnh + code mẫu)
-```
-
----
-
-## 4. Chi tiết từng thành phần
-
-### 4.1 Flask API (`app.py`)
-
-**Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/app.py`
-
-```python
-# Imports
-import numpy as np
-from flask import Flask, request, jsonify
-
-# Endpoint duy nhất
-POST /distances
-```
-
-**Luồng xử lý:**
-
-| Bước | Hành động | Chi tiết |
-|------|----------|---------|
-| 1 | Parse JSON | `request.get_json()` lấy body |
-| 2 | Đọc `distance` | Xác định loại khoảng cách: `"L1"` hoặc `"L2"` |
-| 3a | Tính L1 (Manhattan) | `np.sum(np.abs(a - b))` — **đã vectorized** bằng NumPy |
-| 3b | Tính L2 (Euclidean) | Vòng lặp 2 tầng thủ công — **chưa vectorized** (mục tiêu refactor) |
-| 4 | Trả kết quả | `jsonify({"distance": dist})` |
-
-**Đoạn code L2 trong `calculate_distance()`** — tính Euclidean bằng nested loop (mục tiêu refactor):
-
-```python
-elif dist_type == "L2":
-    a = data.get("df1")
-    b = data.get("df2")
-    dist_2 = 0
-    for i in range(len(a)):
-        for j in range(len(a[i])):
-            dist_2 += (a[i][j] - b[i][j]) ** 2
-    dist = dist_2 ** 0.5
-    return jsonify({"distance": dist})
-```
-
-> **Tại sao đoạn này là mục tiêu refactor?**
-> - Vòng lặp Python thuần rất chậm với ma trận lớn.
-> - NumPy có thể thay thế bằng một dòng: `np.sqrt(np.sum((a - b) ** 2))`.
-> - Đây là ví dụ điển hình của vectorization — thay loop bằng phép toán ma trận.
-> - Code L1 đã dùng NumPy vectorized (`np.sum(np.abs(a - b))`), nhưng L2 chưa — tạo sự không nhất quán.
-
----
-
-### 4.2 Hệ thống Prompt
-
-**Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/prompts/`
-
-#### A) Baseline Prompt (`refactor_prompt_baseline_chatgpt.txt`)
-
-```
-CONTEXT: You are provided with a Python function enclosed with {{{ FUNCTION }}}.
-TASK: Refactor the function.
-FUNCTION: {{{ <toàn bộ code calculate_distance với shape check + else handler> }}}
-REFACTORED:
-```
-
-- **Đặc điểm:** Không ràng buộc gì, để AI tự quyết cách refactor.
-- **Mục đích:** Làm mốc so sánh (control group) — quan sát AI refactor ở mức nào khi prompt mơ hồ.
-- **Phiên bản code trong prompt:** Sử dụng phiên bản `app.py` đã cải tiến với:
-  - Kiểm tra `np.asarray(a).shape != np.asarray(b).shape` → trả lỗi `"Matrices must have the same shape"`
-  - `else` handler trả lỗi `"Invalid distance type"`
-  - L2 dùng `np.sqrt(dist)` thay vì `dist ** 0.5`
-
-#### B) Performance Prompt (`performance_refactoring_chatgpt.txt`)
-
-```
-CONTEXT: You are provided with:
-1. A Python function implementation enclosed with {{{ FUNCTION }}}
-2. Lines to be refactored enclosed with {{{ OLD }}}
-3. A library to be used in the new code enclosed with {{{ LIBRARY }}}
-TASK: Return a new implementation for the old lines using the specified library.
-
-FUNCTION: {{{ def get_euclidean_dist(a, b):
-    print("Info: computing L2 distance...")
-    dist_2 = 0
-    for i in range(len(a)):
-        for j in range(len(a[i])):
-            dist_2 += (a[i][j] - b[i][j]) ** 2
-    return np.sqrt(dist_2) }}}
-
-OLD: {{{     dist_2 = 0
-    for i in range(len(a)):
-        for j in range(len(a[i])):
-            dist_2 += (a[i][j] - b[i][j]) ** 2
-    return np.sqrt(dist_2)  }}}
-
-LIBRARY: {{{ NumPy }}}
-
-REFACTORED CODE:
-```
-
-Ba vùng được tách rõ:
-- **FUNCTION:** Hàm `get_euclidean_dist(a, b)` — ngữ cảnh đầy đủ bao gồm cả `print()` debug.
-- **OLD:** Chính xác đoạn nested loop cần thay thế (không bao gồm `print()`).
-- **LIBRARY:** `NumPy` — bắt buộc dùng thư viện này.
-
-- **Đặc điểm:** Giới hạn phạm vi sửa, giảm nguy cơ AI sửa lan sang phần không liên quan.
-- **Mục đích:** Dẫn hướng AI tập trung vectorize đúng đoạn chậm.
-
-#### C) Chain-of-Thought Prompt (`cot_chatgpt.txt`)
-
-```
-CONTEXT: You are provided with 
-1. Python function enclosed with {{{ FUNCTION }}} with calls to missing implementations. 
-2. Old implementation enclosed with {{{ OLD }}} for reference. 
-TASK: implement the missing functions. 
-
-FUNCTION: {{{@app.route("/distances", methods=["POST"]) 
-def calculate_distance(): 
-    a, b, dist_type = parse_request_parameters(request) 
-    dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type) 
-    dist = dist_func(a, b) 
-    return jsonify({"distance": dist})}}}
-
-OLD: {{{ <toàn bộ code app.py gốc với shape check + else handler> }}}
-
-CODE:
-```
-
-- **FUNCTION:** Một phiên bản mới của `calculate_distance` đã được tách thành các hàm con:
-  - `parse_request_parameters(request)` — parse JSON → numpy arrays + dist_type
-  - `get_manhattan_dist(a, b)` — tính L1
-  - `get_euclidean_dist(a, b)` — tính L2
-  - Dispatch bằng dict: `{"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type)`
-- **OLD:** Code gốc monolithic (có shape check + else handler) để AI tham chiếu.
-
-- **Đặc điểm:** Kiểm tra khả năng AI hiểu cấu trúc mới và điền implementation cho từng hàm con.
-- **Mục đích:** Đánh giá AI trong việc tái cấu trúc chương trình (decomposition).
-
----
-
-### 4.3 Script tự động hóa OpenAI API (`performance_refactoring_openai.py`)
-
-**Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/prompts/performance_refactoring_openai.py`
-
-**Luồng hoạt động:**
-
-```
-1. load_dotenv()           ← Nạp OPENAI_API_KEY từ .env
-2. inspect.getsource()     ← Lấy source code hàm get_euclidean_distance tại runtime
-3. get_user_prompt()       ← Sinh prompt động với vùng FUNCTION/LINES/LIBRARY
-4. client.chat.completions.create()  ← Gọi model gpt-4o-mini
-5. print(result)           ← In kết quả refactor ra console
-```
-
-**Chi tiết kỹ thuật:**
-
-| Thành phần | Giá trị |
+| Thành phần | Ý nghĩa |
 |-----------|---------|
-| Model | `gpt-4o-mini` |
-| System prompt | Mô tả 3 vùng (FUNCTION, OLD/LINES, LIBRARY) + yêu cầu refactor |
-| User prompt | Được sinh tự động từ source code thật |
-| Dependencies | `openai`, `python-dotenv`, `inspect` (stdlib) |
-
-**Ý nghĩa:** Chuyển từ "chat thủ công" sang workflow tự động — dễ lặp lại khi thay prompt, đổi model, hoặc thay đoạn code khác.
+| `.env` | Lưu API key và biến môi trường phục vụ các script dùng OpenAI |
+| `docs/` | Nơi lưu tài liệu học tập và báo cáo theo chapter |
+| `Lab_3122411109_TruongPhuKiet/` | Không gian thực hành chính của toàn bộ tuần 5 |
+| `Supercharged-Coding-with-Gen-AI/` | Mã nguồn tham khảo từ giáo trình gốc |
 
 ---
 
-### 4.4 Mẫu refactor Copilot (`cot_copilot.py`)
+## 3. Tài liệu học tập
 
-**Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/prompts/cot_copilot.py`
+Hệ thống tài liệu trong tuần 5 không chỉ dừng ở phần ghi chú ngắn mà đã bao gồm cả báo cáo tổng hợp và tài liệu chi tiết theo từng nhóm nội dung.
 
-Đây là phiên bản `app.py` đã được refactor theo kiểu Chain-of-Thought, lấy cảm hứng/hỗ trợ từ GitHub Copilot:
-
-```python
-import numpy as np
-from flask import Flask, request, jsonify
-
-app = Flask(__name__)
-
-@app.route("/distances", methods=["POST"]) 
-def calculate_distance(): 
-    a, b, dist_type = parse_request_parameters(request) 
-    dist_func = {"L1": get_manhattan_dist, "L2": get_euclidean_dist}.get(dist_type) 
-    dist = dist_func(a, b) 
-    return jsonify({"distance": dist}) 
-
-def parse_request_parameters(request): 
-    data = request.get_json() 
-    a = np.array(data.get("df1")) 
-    b = np.array(data.get("df2")) 
-    dist_type = data.get("distance") 
-    return a, b, dist_type 
-
-def get_manhattan_dist(a, b): 
-    print("Info: computing L1 distance...") 
-    return np.sum(np.abs(a - b)) 
-
-def get_euclidean_dist(a, b): 
-    print("Info: computing L2 distance...") 
-    dist_2 = 0 
-    for i in range(len(a)): 
-        for j in range(len(a[i])): 
-            dist_2 += (a[i][j] - b[i][j]) ** 2 
-    return np.sqrt(dist_2)
-```
-
-**So sánh trước/sau refactor:**
-
-| Tiêu chí | `app.py` gốc | `cot_copilot.py` |
-|----------|--------------|-------------------|
-| Cấu trúc | Monolithic — mọi logic trong 1 hàm | Tách 4 hàm riêng biệt |
-| Dispatch | `if/elif` chain | Dict mapping `{"L1": func, "L2": func}` |
-| Parse input | Lặp lại trong mỗi nhánh if | Tách riêng `parse_request_parameters` |
-| Testability | Khó unit test | Mỗi hàm test độc lập được |
-| L2 vectorized? | Chưa | Chưa (vẫn dùng loop) |
-| Input type | List/array từ JSON | Chuyển sang `np.array` ngay khi parse |
+| Tệp | Nội dung chính |
+|-----|----------------|
+| `docs/Báo-cáo-tổng-Chapter-6-11.docx` | Báo cáo tổng hợp toàn bộ nội dung học và thực hành của tuần 5 |
+| `docs/Chapter 6 + 7.docx` | Explain code, debug code và các kỹ thuật hỗ trợ bằng GenAI |
+| `docs/Chapter-8.docx` | Code generation strategies và cách tạo mã theo nhiều ngữ cảnh |
+| `docs/Chapter-9.docx` | Prompting strategies: Baseline, CoT, Naive Chaining, Selective Chaining |
+| `docs/Chapter 10.docx` | Refactoring workflow với GenAI, tập trung vào cải tiến mã nguồn |
+| `docs/Chapter 11.docx` | Fine-tuning, dataset, so sánh đầu ra mô hình |
+| `2025 - Supercharged Coding with GenAI - Packt.pdf` | Giáo trình gốc dùng để tham chiếu và đối chiếu nội dung |
 
 ---
 
-## 5. Hướng dẫn cài đặt và chạy
+## 4. Tóm tắt các lab
 
-### 5.1 Yêu cầu hệ thống
+| 🧪 Lab | 🎯 Trọng tâm | 📁 Thành phần chính | 📝 Vai trò trong cụm tuần 5 |
+|--------|-------------|--------------------|-----------------------------|
+| **Lab6** | Statistical text generation | `generate_statistical_text.ipynb` | Làm quen quy trình tạo nội dung trong notebook |
+| **Lab7** | Explain/debug + Flask API | `app.py`, `src/manhattan.py`, `prompts/`, `Dockerfile` | Kết hợp API thực tế với prompt giải thích và sửa lỗi |
+| **Lab8** | Bộ mẫu code generation | `code_samples/` | Tạo nền tảng ví dụ cho các chiến lược sinh mã |
+| **Lab9** | Prompting strategies | 6 script Python, 1 README, 8 ảnh | So sánh nhiều cách dùng prompt trên cùng một bài toán |
+| **Lab10** | Refactor Flask API bằng GenAI | `app.py`, `prompts/`, `image/`, `Dockerfile` | Thực nghiệm refactor và tối ưu một đoạn mã có code smell |
+| **Lab11** | Fine-tuning và so sánh mã nguồn | dataset `.jsonl`, `.json`, script compare, 8 ảnh | Minh họa bước chuẩn bị dữ liệu và đối chiếu đầu ra mô hình |
 
-| Yêu cầu | Phiên bản |
-|----------|----------|
-| Python | >= 3.10 |
-| pip | Đi kèm Python |
-| Docker (tùy chọn) | >= 20.x |
-| OpenAI API key (tùy chọn) | Để chạy script `performance_refactoring_openai.py` |
+### 📊 Thống kê nhanh
 
-**Dependencies chính:**
-
-| Package | Version | Mục đích |
-|---------|---------|----------|
-| flask | 3.1.0 | Web framework cho REST API |
-| pandas | 2.2.3 | Xử lý dữ liệu (import trong app.py) |
-| numpy | (cần cài thêm) | Vectorized tính toán khoảng cách |
-| openai | (cần cài thêm) | Gọi OpenAI API cho script tự động |
-| python-dotenv | (cần cài thêm) | Đọc biến môi trường từ .env |
-
-### 5.2 Chạy Flask API local
-
-```bash
-# 1. Mở terminal tại thư mục lab10
-cd Lab_3122411109_TruongPhuKiet/lab10
-
-# 2. (Khuyến nghị) Tạo virtual environment
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS/Linux:
-source venv/bin/activate
-
-# 3. Cài dependencies
-pip install -r requirements.txt
-
-# 4. Chạy server
-python app.py
-```
-
-Server sẽ chạy tại `http://127.0.0.1:5000` với `debug=True`.
-
-**Gửi request kiểm tra:**
-
-```bash
-# Tính khoảng cách L1 (Manhattan)
-curl -X POST http://127.0.0.1:5000/distances ^
-  -H "Content-Type: application/json" ^
-  -d "{\"distance\": \"L1\", \"df1\": [[1,2],[3,4]], \"df2\": [[2,0],[1,3]]}"
-
-# Kết quả mong đợi: {"distance": 7.0}
-```
-
-```bash
-# Tính khoảng cách L2 (Euclidean)
-curl -X POST http://127.0.0.1:5000/distances ^
-  -H "Content-Type: application/json" ^
-  -d "{\"distance\": \"L2\", \"df1\": [[1,2],[3,4]], \"df2\": [[2,0],[1,3]]}"
-
-# Kết quả mong đợi: {"distance": 3.872983346207417}
-```
-
-### 5.3 Chạy bằng Docker
-
-```bash
-# 1. Vào thư mục lab10
-cd Lab_3122411109_TruongPhuKiet/lab10
-
-# 2. Build Docker image
-docker build -t distance-api .
-
-# 3. Chạy container
-docker run -p 5000:5000 distance-api
-
-# 4. Gửi request giống mục 5.2
-```
-
-**Dockerfile sử dụng:**
-- Base image: `python:3.10-slim`
-- Expose port: `5000`
-- Entrypoint: `python app.py`
-
-### 5.4 Chạy script gọi OpenAI API
-
-```bash
-# 1. Tạo file .env tại thư mục gốc dự án (Week5-AdvCodingGenAI/)
-# Nội dung:
-# OPENAI_API_KEY=sk-your-api-key-here
-
-# 2. Cài thêm dependencies (chưa có trong requirements.txt)
-pip install openai python-dotenv numpy
-
-# 3. Chạy script từ thư mục gốc dự án
-python -m lab10.prompts.performance_refactoring_openai
-
-# 4. Xem output "Explanation:" — đoạn code refactor do model gpt-4o-mini đề xuất
-```
-
-> **Lưu ý:** Script import `from lab10.app import get_euclidean_distance`, nên phải chạy từ thư mục `Lab_3122411109_TruongPhuKiet/` với cấu trúc package đúng, hoặc từ thư mục gốc nếu đã cấu hình `PYTHONPATH`.
+| Chỉ số | Giá trị hiện có |
+|--------|-----------------|
+| **Số lab chính** | 6 |
+| **Khoảng chapter bao phủ** | Chapter 6 đến Chapter 11 |
+| **Số nhóm ảnh minh chứng** | 3 |
+| **Tổng số ảnh** | 29 |
+| **Lab có Docker** | 2 (`lab7`, `lab10`) |
+| **Lab có dataset** | 1 nhóm chính (`lab11`) |
 
 ---
 
-## 6. API Reference
+## 5. Chi tiết từng lab
 
-### `POST /distances`
+### 5.1 📓 Lab6 - Statistical Text Generation
 
-Tính khoảng cách giữa hai ma trận.
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab6/`
 
-**Request Body (JSON):**
+Lab6 hiện gồm notebook `generate_statistical_text.ipynb`.
+
+#### 🎯 Vai trò
+
+- Là điểm khởi đầu nhẹ nhàng cho cụm tuần 5
+- Làm quen với cách tổ chức workflow sinh nội dung trong notebook
+- Tạo nền trước khi chuyển sang các bài có logic prompt phức tạp hơn
+
+#### 📌 Nhận xét
+
+Lab6 có quy mô nhỏ nhưng phù hợp để mở đầu chuỗi thực hành, nhất là khi đi từ môi trường notebook sang các bài có script, API và so sánh chiến lược sau này.
+
+---
+
+### 5.2 🧩 Lab7 - Explain, Debug và Flask API
+
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab7/`
+
+Lab7 kết hợp một API Flask đơn giản với các script prompt để giải thích mã, debug lỗi và phân tích triển khai Docker.
+
+#### 🧱 Thành phần chính
+
+| Tệp / thư mục | Vai trò |
+|---------------|---------|
+| `app.py` | Flask API cung cấp endpoint `POST /manhattan` |
+| `src/manhattan.py` | Hàm tính Manhattan distance dùng `pandas` và `numpy` |
+| `prompts/` | Chứa các script và prompt để explain/debug |
+| `Dockerfile` | Dùng để đóng gói API thành container |
+| `requirements.txt` | Khai báo dependency cơ bản của lab |
+
+#### ⚙️ Luồng xử lý API
+
+```text
+Client gửi JSON -> Flask nhận request /manhattan -> chuyển df1/df2 thành DataFrame ->
+gọi get_manhattan_distance() -> trả JSON {"distance": ...}
+```
+
+#### 🧪 Ví dụ request
 
 ```json
 {
-  "distance": "L1",
   "df1": [[1, 2], [3, 4]],
   "df2": [[2, 0], [1, 3]]
 }
 ```
 
-| Trường | Kiểu | Bắt buộc | Mô tả |
-|--------|------|----------|-------|
-| `distance` | `string` | Co | Loại khoảng cách: `"L1"` (Manhattan) hoặc `"L2"` (Euclidean) |
-| `df1` | `number[][]` | Co | Ma trận đầu vào thứ nhất (2D array) |
-| `df2` | `number[][]` | Co | Ma trận đầu vào thứ hai (2D array, cùng shape với df1) |
+#### 🔍 Nhận xét khi review
 
-**Response (JSON):**
-
-| Trường hợp | Status | Body |
-|------------|--------|------|
-| Thành công L1 | 200 | `{"distance": 7.0}` |
-| Thành công L2 | 200 | `{"distance": 3.872983346207417}` |
-| Loại distance không hợp lệ | 200 | Không có xử lý (code hiện tại trả `None`) |
-| df1/df2 khác shape | 200 | Không có xử lý (code hiện tại sẽ lỗi runtime) |
-
-> **Lưu ý:** Code `app.py` gốc chưa có input validation. Các prompt baseline và CoT sử dụng phiên bản cải tiến có shape check và error handler.
-
-**Công thức toán:**
-
-- **L1 (Manhattan):** `d = Sum |a[i][j] - b[i][j]|` cho mọi i, j
-- **L2 (Euclidean):** `d = sqrt(Sum (a[i][j] - b[i][j])^2)` cho mọi i, j
+- API đúng là đang nhận `df1` và `df2`.
+- `src/manhattan.py` có hàm tính toán chính, nhưng vẫn còn đoạn mã phụ ở cuối file cần dọn dẹp nếu muốn sạch hơn.
+- Lab7 phù hợp với mục tiêu explain/debug hơn là xây dựng API production-ready hoàn chỉnh.
 
 ---
 
-## 7. Quy trình thực nghiệm
+### 5.3 🧠 Lab8 - Bộ mẫu Code Generation
 
-### Bước 1: Xác định "code smell"
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab8/code_samples/`
 
-Hàm tính L2 trong `app.py` dùng vòng lặp Python thuần — chậm, dài dòng, không tận dụng NumPy.
+Lab8 là nơi tập hợp các đoạn mã mẫu ngắn nhằm minh họa nhiều phong cách sinh mã và kiểm tra mã khác nhau.
 
-### Bước 2: Thiết kế 3 loại prompt
+#### 📦 Một số tệp tiêu biểu
 
-| Prompt | Mức độ cụ thể | File |
-|--------|--------------|------|
-| Baseline | Thấp — "Refactor the function" | `refactor_prompt_baseline_chatgpt.txt` |
-| Performance | Cao — chỉ rõ OLD + LIBRARY | `performance_refactoring_chatgpt.txt` |
-| CoT | Cao — cung cấp kiến trúc mới | `cot_chatgpt.txt` |
+- `template_based.txt`
+- `few_shot_chatgpt.txt`
+- `iterative_prompt.py`
+- `chain_of_thought.py`
+- `style_guide.py`
+- `math_calculations.py`
+- `openai_fibonacci.py`
+- `distances.py`
 
-### Bước 3: Gửi prompt cho 3 công cụ AI
+#### 🎯 Mục đích
 
-- **ChatGPT:** Paste prompt thủ công, chụp ảnh kết quả.
-- **GitHub Copilot:** Mở file trong VS Code, dùng inline suggestion / chat.
-- **OpenAI API:** Chạy script `performance_refactoring_openai.py` tự động.
+- tạo các ví dụ nhỏ, dễ quan sát
+- thử nhiều kiểu prompting trong phạm vi hẹp
+- làm bước đệm trước khi sang lab9 và lab10
 
-### Bước 4: Thu thập kết quả
+#### 🔍 Nhận xét khi review
 
-- Lưu ảnh chụp màn hình vào `image/`.
-- Lưu code refactor mẫu vào `cot_copilot.py`.
-- Ghi nhận output từ script API.
-
-### Bước 5: So sánh và đánh giá
-
-So sánh các tiêu chí: độ chính xác, mức vectorization, cấu trúc code, khả năng bảo trì.
-
----
-
-## 8. Bộ ảnh bằng chứng thực nghiệm
-
-**Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/image/`
-
-### Nhóm 1: Thiết kế prompt
-
-| Ảnh | Nội dung |
-|-----|---------|
-| `refactor_prompt_baseline.png` | Prompt baseline đưa vào ChatGPT |
-| `prompt_performance_refactoring.png` | Prompt performance-targeted |
-| `prompt_cot.png` | Prompt Chain-of-Thought |
-
-### Nhóm 2: Kết quả refactor từ AI
-
-| Ảnh | Nội dung |
-|-----|---------|
-| `chatgpt_suggest_refactoring.png` | ChatGPT đề xuất refactor |
-| `result_refactoring_github_copilot.png` | Copilot refactor lần đầu |
-| `weak_refactoring_github_copilot.png` | Copilot refactor yếu (không vectorize) |
-| `copilot_vectorize_refactor.png` | Copilot refactor có vectorization |
-| `Cot_refactoring_github_copilot.png` | Copilot refactor theo CoT |
-| `Cot_refactoring_implement_github_copilot.png` | Copilot implement hàm thiếu |
-
-### Nhóm 3: Giới hạn công cụ IDE
-
-| Ảnh | Nội dung |
-|-----|---------|
-| `limitation_refactor_tool.png` | Hạn chế của công cụ refactor trong IDE |
-| `rename_tool.png` | Công cụ rename/refactor tích hợp |
-
-### Nhóm 4: Output script/API
-
-| Ảnh | Nội dung |
-|-----|---------|
-| `output_performance_chatgpt.png` | Kết quả refactor từ ChatGPT |
-| `output_performance_openai_api.png` | Kết quả từ script gọi OpenAI API |
+- Đây là bộ mẫu tham khảo tốt cho việc học chiến lược prompting.
+- Một số file mang tính minh họa ý tưởng hơn là mã hoàn chỉnh để chạy production.
+- Giá trị chính của lab8 nằm ở vai trò “sandbox” để thử chiến lược sinh mã.
 
 ---
 
-## 9. Đánh giá kết quả và bài học
+### 5.4 🎯 Lab9 - Prompting Strategies
 
-### Kết quả so sánh 3 chiến lược prompt
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab9/`
 
-| Tiêu chí | Baseline | Performance | CoT |
-|----------|----------|-------------|-----|
-| Mức vectorization | Không ổn định | Cao (chỉ rõ NumPy) | Trung bình |
-| Phạm vi sửa | Có thể sửa lan | Giới hạn chính xác | Theo cấu trúc mới |
-| Chất lượng cấu trúc | Tùy model | Giữ nguyên cấu trúc | Cải thiện cấu trúc |
-| Độ lặp lại | Thấp | Cao | Cao |
+Lab9 là phần có cấu trúc rõ ràng nhất về mặt chiến lược prompt. Mục tiêu chính là so sánh nhiều cách yêu cầu mô hình sinh hoặc hoàn thiện mã nguồn.
 
-### Bài học chính
+#### 🧩 Các script chính
 
-1. **Prompt càng cụ thể, kết quả càng ổn định.** Prompt performance (chỉ rõ OLD + LIBRARY) cho kết quả refactor nhất quán hơn prompt baseline.
+| File | Vai trò |
+|------|---------|
+| `lab91_baseline.py` | Dùng một prompt đơn lẻ để sinh code |
+| `lab92_copilot_baseline.py` | So sánh theo hướng GitHub Copilot trong IDE |
+| `lab93_cot.py` | Sử dụng Chain-of-Thought |
+| `lab94_naive_chaining.py` | Chaining nhiều bước không chọn lọc |
+| `lab95_selective_chaining.py` | Chaining có chọn lọc, gộp bước liên quan |
+| `lab96_comparison.py` | Chạy và tổng hợp kết quả giữa các chiến lược |
 
-2. **Tách hàm nhỏ giúp code dễ bảo trì.** Mô hình CoT (tách `parse_request_parameters`, `get_manhattan_dist`, `get_euclidean_dist`) làm code rõ ràng và dễ test hơn.
+#### ✅ Điểm nổi bật thực tế từ mã nguồn
 
-3. **AI không phải lúc nào cũng vectorize.** Ảnh `weak_refactoring_github_copilot.png` cho thấy Copilot đôi khi chỉ sửa nhẹ mà không thực sự tối ưu.
+- `lab91_baseline.py` có **fallback** khi hết quota OpenAI, giúp demo dễ hơn.
+- `lab95_selective_chaining.py` giảm số bước prompt bằng cách gộp những yêu cầu gần nhau.
+- `lab96_comparison.py` thực tế đang so sánh **3 nhóm chính**: Baseline, CoT, Selective Chaining.
 
-4. **Cần kết hợp đánh giá định tính và định lượng.** Code "trông đẹp" chưa chắc nhanh hơn — cần benchmark thực tế.
+#### 📸 Minh chứng
 
-5. **Script hóa quy trình prompt cho khả năng lặp lại.** `performance_refactoring_openai.py` chứng minh việc tự động hóa prompt engineering là khả thi và hiệu quả.
+Lab9 hiện có **8 ảnh** trong `lab9/image/`, phản ánh:
 
-### Điểm mạnh của dự án
+- baseline output
+- copilot suggestion
+- cot prompt
+- naive chaining structure
+- selective chaining workflow
 
-- Có đủ chu trình: mã gốc -> prompt -> sinh refactor -> lưu bằng chứng.
-- Có cả hai chế độ: tương tác trực tiếp (IDE/chat) và tự động hóa (script API).
-- Bài toán đủ đơn giản để quan sát rõ, nhưng vẫn thực tế cho web service.
+#### 🔍 Nhận xét khi review
 
-### Điểm hạn chế hiện tại
-
-- Chưa có unit test / integration test cho endpoint.
-- Chưa xử lý lỗi đầu vào (thiếu trường, shape không khớp, distance type không hợp lệ).
-- `requirements.txt` thiếu `openai`, `python-dotenv` cho script API.
-- Hàm L2 trong `cot_copilot.py` vẫn chưa được vectorize.
-
----
-
-## 10. Đề xuất cải tiến
-
-| # | Cải tiến | Mô tả |
-|---|---------|-------|
-| 1 | **Input validation** | Kiểm tra thiếu trường, shape df1/df2, distance type hợp lệ, trả HTTP 400 |
-| 2 | **Unit test** | Viết pytest cho L1, L2, các ca lỗi, edge case (ma trận rỗng, 1 phần tử) |
-| 3 | **Chuẩn hóa dependencies** | Bổ sung `openai`, `python-dotenv`, `numpy` vào requirements hoặc tách `requirements-dev.txt` |
-| 4 | **Benchmark** | Đo thời gian L2 trước/sau vectorization với ma trận kích thước khác nhau |
-| 5 | **Vectorize L2** | Thay nested loop bằng `np.sqrt(np.sum((a - b) ** 2))` |
-| 6 | **Error handling** | Thêm try/except, HTTP status code phù hợp (400, 500) |
-| 7 | **Logging** | Thay `print()` bằng `logging` module chuẩn |
+- README cũ từng mô tả thêm nhiều chỉ số định lượng cố định, nhưng các con số đó không được lưu trực tiếp trong repo.
+- Bản cập nhật này chỉ giữ những gì có thể kiểm chứng từ file hiện có.
+- Lab9 là phần thể hiện rõ nhất tư duy “thiết kế prompt có phương pháp”.
 
 ---
 
-## Kết luận
+### 5.5 🔧 Lab10 - Refactor Flask Distance API với GenAI
 
-Dự án Week5-AdvCodingGenAI trình bày một quy trình thực nghiệm GenAI theo hướng kỹ sư phần mềm: lấy một API Python thực tế, thiết kế nhiều chiến lược prompt với mức độ cụ thể khác nhau, thử nghiệm trên 3 công cụ AI (ChatGPT, GitHub Copilot, OpenAI API), ghi nhận kết quả bằng script và ảnh chụp, rồi rút ra bài học cải tiến. Giá trị lớn nhất không nằm ở một đoạn code refactor đơn lẻ, mà ở **quy trình thực nghiệm có thể tái sử dụng** cho các bài toán code khác.
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab10/`
+
+Lab10 là trọng tâm refactor của tuần 5. Bài toán xoay quanh một API Flask tính khoảng cách giữa hai ma trận, trong đó phần tính L2 được giữ ở trạng thái chưa tối ưu để làm mục tiêu cải tiến.
+
+#### 🧱 Thành phần chính
+
+| Tệp / thư mục | Vai trò |
+|---------------|---------|
+| `app.py` | Flask API chính với endpoint `POST /distances` |
+| `prompts/` | Bộ prompt và script refactor bằng ChatGPT, Copilot, OpenAI API |
+| `image/` | 13 ảnh minh chứng quá trình refactor |
+| `Dockerfile` | Đóng gói ứng dụng vào container |
+| `requirements.txt` | Dependency hiện có của lab |
+
+#### ⚙️ API hiện tại hoạt động ra sao?
+
+`app.py` đang nhận các trường:
+
+- `distance`
+- `df1`
+- `df2`
+
+Hai nhánh xử lý chính:
+
+- **L1**: dùng `np.sum(np.abs(a - b))`
+- **L2**: vẫn dùng nested loop thủ công
+
+#### 🧪 Ví dụ request đúng với mã hiện tại
+
+```json
+{
+  "distance": "L2",
+  "df1": [[1, 2], [3, 4]],
+  "df2": [[2, 0], [1, 3]]
+}
+```
+
+#### 🐛 Code smell được chọn để refactor
+
+```python
+def get_euclidean_distance(a, b):
+    dist_2 = 0
+    for i in range(len(a)):
+        for j in range(len(a[i])):
+            dist_2 += (a[i][j] - b[i][j]) ** 2
+    return dist_2 ** 0.5
+```
+
+Đây là một ví dụ điển hình của việc:
+
+- dùng vòng lặp Python thuần cho bài toán ma trận
+- bỏ lỡ lợi thế vectorization của NumPy
+- tạo ra đoạn mã dài hơn và khó tối ưu hơn
+
+#### 🧠 Bộ prompt đang có
+
+- `refactor_prompt_baseline_chatgpt.txt`
+- `performance_refactoring_chatgpt.txt`
+- `cot_chatgpt.txt`
+- `cot_copilot.py`
+- `performance_refactoring_openai.py`
+
+#### 🔍 Nhận xét khi review
+
+- `lab10/app.py` hiện **chưa có input validation** đầy đủ.
+- `requirements.txt` hiện mới có `pandas` và `flask`, chưa phản ánh hết dependency dùng trong script prompt.
+- Hàm L2 trong mã chính **chưa được vectorize**.
+- Một số mô tả cũ trong README trước đây không khớp với request thực tế của API; phần này đã được sửa lại đúng.
+
+---
+
+### 5.6 🎯 Lab11 - Fine-tuning và Model Comparison
+
+**📍 Đường dẫn:** `Lab_3122411109_TruongPhuKiet/lab11/`
+
+Lab11 xoay quanh hai hướng chính:
+
+1. chuẩn bị và chuyển đổi dataset cho fine-tuning
+2. quan sát các biến thể mã nguồn sinh ra hoặc được tổ chức lại theo các cách khác nhau
+
+#### 📦 Các tệp dữ liệu
+
+| File | Vai trò |
+|------|---------|
+| `fine_tuning.jsonl` | Dataset huấn luyện theo định dạng chat |
+| `train_json.jsonl` | Bộ mẫu training bổ sung |
+| `data_gemini.json` | Dataset đã chuyển đổi để dùng cho Gemini |
+| `convert.py` | Script chuyển đổi dữ liệu |
+
+#### 🧩 Các tệp mã nguồn so sánh
+
+| File | Vai trò |
+|------|---------|
+| `lab11_base.py` | Phiên bản có type hints, docstring và kiểm tra lỗi rõ hơn |
+| `lab11_fine-tuned.py` | Phiên bản ngắn gọn hơn |
+| `lab11_compare_base.py` | Tách hàm phụ để tăng tính modular |
+| `lab11_compare_fine-tuned.py` | Biến thể compare tương ứng |
+| `lab11_strategy.py` | Hàm mẫu ngắn cho bài toán roots |
+
+#### 📸 Minh chứng
+
+Lab11 hiện có **8 ảnh** trong `lab11/image/`, bao gồm:
+
+- cấu hình fine-tuning
+- mô hình sẵn có
+- prompt fine-tuned
+- câu trả lời fine-tuned
+- ảnh so sánh mô hình
+
+#### 🔍 Nhận xét khi review
+
+- Lab11 hiện phù hợp để mô tả **dataset, chuyển đổi dữ liệu và các phiên bản mã kết quả**.
+- Repo chưa thể hiện đầy đủ một pipeline fine-tuning khép kín từ upload dataset đến job training và đánh giá tự động.
+- Vì vậy, README mới chỉ mô tả đúng những gì có thể kiểm chứng từ file hiện có.
+
+---
+
+## 6. Hướng dẫn chạy nhanh
+
+### 6.1 ⚙️ Chuẩn bị môi trường
+
+```bash
+cd "C:\Users\ADMIN\Desktop\Seminar chuyên đề\Week5-AdvCodingGenAI\Lab_3122411109_TruongPhuKiet"
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Nếu cần dùng OpenAI API:
+
+```bash
+set OPENAI_API_KEY=your_openai_api_key
+```
+
+Hoặc tạo file `.env` trong `Week5-AdvCodingGenAI/` nếu script có dùng `load_dotenv()`.
+
+### 6.2 🧩 Chạy Lab7
+
+```bash
+cd lab7
+pip install -r requirements.txt
+python app.py
+```
+
+API mặc định: `http://127.0.0.1:5000/manhattan`
+
+### 6.3 🧠 Chạy Lab9
+
+```bash
+cd lab9
+pip install openai python-dotenv
+python lab91_baseline.py
+python lab95_selective_chaining.py
+python lab96_comparison.py
+```
+
+### 6.4 🔧 Chạy Lab10
+
+```bash
+cd lab10
+pip install -r requirements.txt
+pip install numpy openai python-dotenv
+python app.py
+```
+
+API mặc định: `http://127.0.0.1:5000/distances`
+
+Nếu muốn chạy script OpenAI trong `lab10/prompts/`, nên đứng ở thư mục `Lab_3122411109_TruongPhuKiet/`:
+
+```bash
+pip install openai python-dotenv numpy
+python -m lab10.prompts.performance_refactoring_openai
+```
+
+### 6.5 🎯 Chạy Lab11
+
+```bash
+cd lab11
+python convert.py
+python lab11_base.py
+python lab11_compare_base.py
+python lab11_compare_fine-tuned.py
+```
+
+### 6.6 🐳 Chạy với Docker
+
+**Lab7**
+
+```bash
+cd lab7
+docker build -t manhattan-distance-api .
+docker run -p 5000:5000 manhattan-distance-api
+```
+
+**Lab10**
+
+```bash
+cd lab10
+docker build -t distance-api .
+docker run -p 5000:5000 distance-api
+```
+
+---
+
+## 7. Bộ ảnh bằng chứng
+
+### 📊 Số lượng ảnh hiện có
+
+| Lab | Số ảnh | Thư mục |
+|-----|--------|---------|
+| `lab9` | 8 | `Lab_3122411109_TruongPhuKiet/lab9/image/` |
+| `lab10` | 13 | `Lab_3122411109_TruongPhuKiet/lab10/image/` |
+| `lab11` | 8 | `Lab_3122411109_TruongPhuKiet/lab11/image/` |
+
+**Tổng cộng: 29 ảnh**
+
+### 🖼️ Một số ảnh tiêu biểu
+
+- `lab9/image/01_baseline_output_sample.png`
+- `lab9/image/03_cot_system_prompt.png`
+- `lab9/image/05_selective_chaining_merged_prompts.png`
+- `lab10/image/refactor_prompt_baseline.png`
+- `lab10/image/prompt_performance_refactoring.png`
+- `lab10/image/copilot_vectorize_refactor.png`
+- `lab10/image/output_performance_openai_api.png`
+- `lab11/image/lab11_available-model.png`
+- `lab11/image/lab11_fine-tuned-answer.png`
+- `lab11/image/lab11_comparison-model.png`
+
+### 🎯 Vai trò của bộ ảnh
+
+- minh họa quá trình thực nghiệm
+- tăng tính thuyết phục cho báo cáo
+- giúp người đọc hình dung rõ luồng làm việc
+- hỗ trợ tái hiện lại các bước đã thực hiện
+
+---
+
+## 8. Đánh giá hiện trạng
+
+### 8.1 ✅ Điểm tốt
+
+- Nội dung tuần 5 có phạm vi rộng và bám sát chủ đề GenAI trong lập trình.
+- Có đủ cả lý thuyết, thực hành và minh chứng trực quan.
+- Lab9 và Lab10 thể hiện rõ tư duy thiết kế prompt và refactor có mục tiêu.
+- Lab11 đã có dataset và script chuyển đổi dữ liệu, tạo nền cho phần fine-tuning.
+- Cấu trúc thư mục khá rõ ràng, dễ theo dõi tiến trình học tập.
+
+### 8.2 ⚠️ Hạn chế phát hiện khi review
+
+- README cũ có lặp tiêu đề và lặp section nhiều lần.
+- Một số mô tả trước đây không khớp hoàn toàn với mã thực tế trong repo.
+- Có các nhận định định lượng chưa có file benchmark hoặc log đi kèm để kiểm chứng.
+- `requirements.txt` của `lab10` chưa phản ánh đủ dependency thực tế cho toàn bộ scripts.
+- Một số lab còn thiếu test tự động và validation đầu vào.
+
+### 8.3 💡 Nhận xét tổng quát
+
+Week 5 có chất lượng tốt ở khía cạnh **học tập và thực nghiệm**, đặc biệt là khả năng kết nối giữa tài liệu, mã nguồn và bằng chứng. Tuy nhiên, để nâng lên mức “đóng gói hoàn chỉnh”, vẫn cần thêm các phần về test, benchmark, dependency và chuẩn hóa tài liệu giữa các lab.
+
+---
+
+## 9. Đề xuất cải tiến
+
+1. Bổ sung `numpy`, `openai`, `python-dotenv` vào `lab10/requirements.txt` hoặc tách file requirements riêng cho phần script.
+2. Viết thêm test cho `lab7`, `lab10` và các hàm chính trong `lab11`.
+3. Chuẩn hóa README con cho `lab6`, `lab8` và `lab11` để đồng đều với `lab9` và `lab10`.
+4. Thêm input validation cho API ở `lab7/app.py` và `lab10/app.py`.
+5. Nếu cần báo cáo định lượng, nên lưu thêm file benchmark hoặc output JSON để đối chiếu rõ ràng.
+
+---
+
+## 10. Kết luận
+
+Week5-AdvCodingGenAI hiện là một **cụm thực hành GenAI tương đối đầy đủ** trong học phần Seminar chuyên đề. Nội dung đã mở rộng từ explain/debug và refactor sang code generation, prompting strategies và dataset fine-tuning. Phiên bản README này được chỉnh lại để:
+
+- viết bằng tiếng Việt hoàn chỉnh hơn
+- trình bày rõ ràng, đẹp mắt và đồng bộ
+- bám sát đúng cấu trúc thư mục và hiện trạng mã nguồn thực tế
+- loại bỏ các chi tiết chưa được kiểm chứng trong repo
+
+Nhờ đó, README không chỉ đóng vai trò mô tả thư mục, mà còn trở thành **tài liệu tổng quan đáng tin cậy** cho toàn bộ tuần 5.
