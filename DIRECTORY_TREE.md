@@ -264,11 +264,56 @@ Seminar chuyên đề/
 │   │   │   ├── 📄 lab11_strategy.py
 │   │   │   └── 📄 train_json.jsonl
 │   │   ├── 📁 lab6
-│   │   │   └── 📄 generate_statistical_text.ipynb
+│   │   │   ├── 📄 generate_statistical_text.ipynb
+│   │   │   ├── 📄 lab6.ipynb
+│   │   │   ├── 📄 lab6_docs.docx
+│   │   │   ├── 📄 letter_frequencies.csv
+│   │   │   ├── 📁 reuters21578
+│   │   │   │   ├── 📄 README.txt
+│   │   │   │   ├── 📄 all-exchanges-strings.lc.txt
+│   │   │   │   ├── 📄 all-orgs-strings.lc.txt
+│   │   │   │   ├── 📄 all-people-strings.lc.txt
+│   │   │   │   ├── 📄 all-places-strings.lc.txt
+│   │   │   │   ├── 📄 all-topics-strings.lc.txt
+│   │   │   │   ├── 📄 cat-descriptions_120396.txt
+│   │   │   │   ├── 📄 feldman-cia-worldfactbook-data.txt
+│   │   │   │   ├── 📄 freq1.pkl
+│   │   │   │   ├── 📄 freq2.pkl
+│   │   │   │   ├── 📄 freq2tbl.csv
+│   │   │   │   ├── 📄 freq3.pkl
+│   │   │   │   ├── 📄 freq4.pkl
+│   │   │   │   ├── 📄 freq5.pkl
+│   │   │   │   ├── 📄 freq6.pkl
+│   │   │   │   ├── 📄 freq7.pkl
+│   │   │   │   ├── 📄 lewis.dtd
+│   │   │   │   ├── 📄 reut2-000.sgm
+│   │   │   │   ├── 📄 reut2-001.sgm
+│   │   │   │   ├── 📄 reut2-002.sgm
+│   │   │   │   ├── 📄 reut2-003.sgm
+│   │   │   │   ├── 📄 reut2-004.sgm
+│   │   │   │   ├── 📄 reut2-005.sgm
+│   │   │   │   ├── 📄 reut2-006.sgm
+│   │   │   │   ├── 📄 reut2-007.sgm
+│   │   │   │   ├── 📄 reut2-008.sgm
+│   │   │   │   ├── 📄 reut2-009.sgm
+│   │   │   │   ├── 📄 reut2-010.sgm
+│   │   │   │   ├── 📄 reut2-011.sgm
+│   │   │   │   ├── 📄 reut2-012.sgm
+│   │   │   │   ├── 📄 reut2-013.sgm
+│   │   │   │   ├── 📄 reut2-014.sgm
+│   │   │   │   ├── 📄 reut2-015.sgm
+│   │   │   │   ├── 📄 reut2-016.sgm
+│   │   │   │   ├── 📄 reut2-017.sgm
+│   │   │   │   ├── 📄 reut2-018.sgm
+│   │   │   │   ├── 📄 reut2-019.sgm
+│   │   │   │   ├── 📄 reut2-020.sgm
+│   │   │   │   └── 📄 reut2-021.sgm
+│   │   │   └── 📄 ~$b6_docs.docx
 │   │   ├── 📁 lab7
 │   │   │   ├── 📄 Dockerfile
 │   │   │   ├── 📄 README.md
 │   │   │   ├── 📄 app.py
+│   │   │   ├── 📄 lab7_docs.docx
 │   │   │   ├── 📁 prompts
 │   │   │   │   ├── 📄 chatgpt_debug.txt
 │   │   │   │   ├── 📄 chatgpt_debug_pandas.txt
@@ -280,9 +325,14 @@ Seminar chuyên đề/
 │   │   │   │   ├── 📄 openai_explain.py
 │   │   │   │   └── 📄 openai_explain_docker.py
 │   │   │   ├── 📄 requirements.txt
-│   │   │   └── 📁 src # Main logic
-│   │   │       └── 📄 manhattan.py
+│   │   │   ├── 📁 src # Main logic
+│   │   │   │   └── 📄 manhattan.py
+│   │   │   ├── 📁 tests # Unit & Integration tests
+│   │   │   │   ├── 📄 test_app.py
+│   │   │   │   └── 📄 test_manhattan.py
+│   │   │   └── 📄 ~$b7_docs.docx
 │   │   ├── 📁 lab8
+│   │   │   ├── 📄 README.md
 │   │   │   └── 📁 code_samples
 │   │   │       ├── 📄 chain_of_thought.py
 │   │   │       ├── 📄 distances.py
@@ -469,6 +519,51 @@ Seminar chuyên đề/
 │       ├── 📄 Chapter 11.docx
 │       ├── 📄 Chapter 6 + 7.docx
 │       ├── 📄 Chapter-8.docx
-│       └── 📄 Chapter-9.docx
+│       ├── 📄 Chapter-9.docx
+│       └── 📄 slideGenAI_part2.pdf
+├── 📁 Week6-ProductionGenAI
+│   ├── 📄 .gitignore
+│   ├── 📁 Lab_3122411109_TruongPhuKiet
+│   │   ├── 📁 ch12
+│   │   │   ├── 📄 base_flask_distances.py
+│   │   │   ├── 📄 base_flask_distances_with_docstring.py
+│   │   │   ├── 📄 distances.py
+│   │   │   ├── 📁 image
+│   │   │   └── 📄 openai_docstring_review.py
+│   │   └── 📁 ch13
+│   │       ├── 📁 image
+│   │       ├── 📁 ngrams
+│   │       │   ├── 📄 00 Readme.txt
+│   │       │   ├── 📄 ngrams.py
+│   │       │   ├── 📄 prompt.txt
+│   │       │   ├── 📄 test_data_driven_ngrams.py
+│   │       │   ├── 📄 test_lowercase_remove_punct_numbers with phone number.py
+│   │       │   ├── 📄 test_lowercase_remove_punct_numbers.py
+│   │       │   ├── 📄 test_ngrams.py
+│   │       │   └── 📄 test_ngrams_with_chatgpt.py
+│   │       ├── 📁 rectangle_intersection_GitHub_copilot
+│   │       │   ├── 📄 00 Readme.txt
+│   │       │   ├── 📄 chatgpt_prompt_template.txt
+│   │       │   ├── 📄 chatgpt_prompt_v1.txt
+│   │       │   ├── 📄 rectangle_intersection.py
+│   │       │   ├── 📄 rectangle_intersection_chatgpt.py
+│   │       │   └── 📄 test_rectangle_intersection.py
+│   │       ├── 📁 rectangle_intersection_chatGPT
+│   │       │   ├── 📄 00 Readme.txt
+│   │       │   ├── 📄 rectangle_intersection.py
+│   │       │   ├── 📄 rectangle_intersection_v0.py
+│   │       │   ├── 📄 rectangle_intersection_v1.py
+│   │       │   ├── 📄 rectangle_intersection_v2.py
+│   │       │   ├── 📄 rectangle_intersection_v3.py
+│   │       │   └── 📄 test_rectangle_intersection.py
+│   │       ├── 📄 test_data_driven_ngrams.py
+│   │       └── 📄 test_ngrams_chatgpt.py
+│   ├── 📄 README.md
+│   └── 📁 docs # Documentation
+│       ├── 📄 Chapter13.docx
+│       ├── 📄 Chapter14.docx
+│       ├── 📄 chapter12.docx
+│       ├── 📄 chapter15.docx
+│       └── 📄 chapter16.docx
 └── 📁 image
 ```
