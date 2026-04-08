@@ -59,6 +59,11 @@
   │   ├── 📁 Lab_3122411109_TruongPhuKiet/  (ch12, ch13,ch14,ch15,ch16)
   │   ├── 📁 docs/                     (chapter12 → chapter16)
   │   └── 📄 README.md
+  ├── 📁 Week7-Microservices/          ← Tuần 7: Kiến trúc Microservices
+  │   ├── 📁 microservices_api_demo/
+  │   ├── 📁 ProjectWeb-BE/
+  │   ├── 📁 ProjectWeb-main/
+  │   └── 📄 README.md
   └── 📁 image/
 ```
 
@@ -89,6 +94,7 @@
 | Week 4 | CSLT GenAI & Lab thực hành              | OpenAI API, GitHub Copilot, Prompt Engineering, Python        | ✅ Hoàn thành |
 | Week 5 | Advanced Coding with GenAI                | Flask, NumPy, OpenAI API, GitHub Copilot, Prompt Engineering  | ✅ Hoàn thành |
 | Week 6 | Production GenAI: Prototype → Production | OpenAI API, Python Decorators, Pytest, Profiling, Fine-tuning | ✅ Hoàn thành |
+| Week 7 | Microservices Architecture & Implementation | Java Spring Boot, Spring Cloud, Eureka, Kafka, Docker, K8s  | ✅ Hoàn thành |
 
 ---
 
@@ -318,6 +324,32 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `OpenAI API` `Python Decorators` `Pytest` `memory-profiler` `Flask` `NumPy` `Fine-tuning` `Prompt Engineering`
+
+---
+
+### 🧩 [Week 7 – Microservices Architecture & Implementation](Week7-Microservices/README.md)
+
+> **Mục tiêu**: Thiết kế, triển khai và vận hành hệ thống **Microservices** theo hướng production với Spring Boot, Service Discovery, Message Broker và khả năng quan sát hệ thống.
+
+#### 📚 Nội dung chính
+
+- Xây dựng kiến trúc nhiều service độc lập với **API Gateway** và **Eureka Service Discovery**
+- Triển khai luồng nghiệp vụ bất đồng bộ qua **Kafka** (Order → Notification)
+- Tổ chức mã nguồn theo các lớp `controller`, `service`, `repository`, `dto`, `config`
+- Tích hợp giám sát và truy vết với **Spring Boot Actuator**, **Prometheus**, **Zipkin**
+- Dockerize từng service và orchestration bằng **Docker Compose**
+- Chuẩn bị manifest triển khai **Kubernetes** trong thư mục `k8s/`
+
+#### 🧱 Thành phần dự án nổi bật
+
+- **`microservices_api_demo/`**: Cụm demo các service cốt lõi (`api-gateway`, `discovery-server`, `product-service`, `inventory-service`, `order-service`, `notification-service`)
+- **`ProjectWeb-BE/`**: Cụm backend mở rộng cho e-commerce (`user-service`, `payment-service`, `notification-service`, ...)
+- **`markdown_requirements/`**: Mô tả yêu cầu chức năng theo từng service
+- **`Explain/`**: Tài liệu giải thích chi tiết cho các service quan trọng
+
+#### 🛠️ Công cụ & Công nghệ
+
+  `Java 17` `Spring Boot` `Spring Cloud Gateway` `Eureka` `Kafka` `PostgreSQL` `MongoDB` `Docker` `Docker Compose` `Kubernetes` `Maven`
 
 ---
 
