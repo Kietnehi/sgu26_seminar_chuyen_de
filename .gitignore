@@ -204,3 +204,6 @@ pnpm-lock.yaml
 
 # Thumbnails
 Thumbs.db
+
+
+.venv/Week7-Microservices/slides/slide.pdf
