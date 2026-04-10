@@ -60,9 +60,15 @@
   │   ├── 📁 docs/                     (chapter12 → chapter16)
   │   └── 📄 README.md
   ├── 📁 Week7-Microservices/          ← Tuần 7: Kiến trúc Microservices
+  │   ├── 📁 docs/
+  │   ├── 📁 Explain/
+  │   ├── 📁 markdown_requirements/
+  │   ├── 📁 PDF_requirements/
   │   ├── 📁 microservices_api_demo/
   │   ├── 📁 ProjectWeb-BE/
   │   ├── 📁 ProjectWeb-main/
+  │   ├── 📁 slides/
+  │   ├── 📁 video/
   │   └── 📄 README.md
   └── 📁 image/
 ```
@@ -344,8 +350,11 @@
 
 - **`microservices_api_demo/`**: Cụm demo các service cốt lõi (`api-gateway`, `discovery-server`, `product-service`, `inventory-service`, `order-service`, `notification-service`)
 - **`ProjectWeb-BE/`**: Cụm backend mở rộng cho e-commerce (`user-service`, `payment-service`, `notification-service`, ...)
+- **`ProjectWeb-main/`**: Workspace dự án tổng hợp với backend và frontend (`BE/`, `FE/react-e-commerce/`)
 - **`markdown_requirements/`**: Mô tả yêu cầu chức năng theo từng service
 - **`Explain/`**: Tài liệu giải thích chi tiết cho các service quan trọng
+- **`docs/`** và **`PDF_requirements/`**: Nguồn tài liệu phục vụ báo cáo seminar
+- **`slides/`** và **`video/`**: Tài nguyên trình bày và minh họa demo
 
 #### 🛠️ Công cụ & Công nghệ
 

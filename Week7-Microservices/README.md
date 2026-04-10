@@ -41,13 +41,17 @@ Week7-Microservices/
 |- PDF_requirements/
 |- microservices_api_demo/
 |  \- microservices_api_demo/
+|     |- docker-compose.yml
+|     |- pom.xml
 |     |- api-gateway/
 |     |- discovery-server/
 |     |- inventory-service/
 |     |- notification-service/
 |     |- order-service/
 |     \- product-service/
+|  \- microservices_api_demo;C/
 |- ProjectWeb-BE/
+|  |- docker-compose.yml
 |  |- api-gateway/
 |  |- eureka-server/
 |  |- notification-service/
@@ -56,9 +60,13 @@ Week7-Microservices/
 |  |- product-service/
 |  |- user-service/
 |  \- k8s/
-\- ProjectWeb-main/
-	|- BE/
-	\- FE/react-e-commerce/
+|- ProjectWeb-main/
+|  |- README.md
+|  |- BE/
+|  \- FE/react-e-commerce/
+|- slides/
+\- video/
+   \- link_video.txt
 ```
 
 ## 4. Hai cụm backend chính trong workspace
@@ -97,10 +105,19 @@ Thư mục `k8s/` chứa các file triển khai Kubernetes cho từng service.
 - `markdown_requirements/`: mô tả yêu cầu chức năng theo từng service
 - `Explain/`: giải thích chi tiết một số service
 - `docs/`, `PDF_requirements/`, `image/`: tài liệu, hình minh họa và nguồn tham khảo cho seminar
+- `slides/`: slide dùng cho phần trình bày tuần 7
+- `video/link_video.txt`: liên kết video demo hệ thống
 
-## 6. Hướng dẫn chạy nhanh (tham khảo)
+## 6. Thư mục bổ sung mới trong Week7
 
-### 6.1 Chạy cụm microservices_api_demo
+- `ProjectWeb-main/`: mã nguồn dự án tổng hợp (bao gồm backend và frontend React)
+- `slides/`: bộ slide phục vụ báo cáo seminar microservices
+- `video/`: tài nguyên video minh họa và demo
+- `microservices_api_demo/microservices_api_demo;C/`: thư mục phát sinh trong quá trình làm việc local
+
+## 7. Hướng dẫn chạy nhanh (tham khảo)
+
+### 7.1 Chạy cụm microservices_api_demo
 
 ```bash
 cd microservices_api_demo/microservices_api_demo
@@ -117,7 +134,7 @@ mvn spring-boot:run
 
 Lặp lại tương tự cho các service còn lại.
 
-### 6.2 Chạy cụm ProjectWeb-BE
+### 7.2 Chạy cụm ProjectWeb-BE
 
 ```bash
 cd ProjectWeb-BE
@@ -132,7 +149,7 @@ cd ProjectWeb-BE/user-service
 mvn spring-boot:run
 ```
 
-## 7. Gợi ý thứ tự tìm hiểu cho seminar
+## 8. Gợi ý thứ tự tìm hiểu cho seminar
 
 - Bước 1: đọc yêu cầu trong `markdown_requirements/`
 - Bước 2: xem code theo luồng Product -> Inventory -> Order -> Notification
@@ -140,7 +157,7 @@ mvn spring-boot:run
 - Bước 4: chạy Docker Compose để demo toàn hệ thống
 - Bước 5: mở rộng triển khai bằng các manifest trong `ProjectWeb-BE/k8s/`
 
-## 8. Ghi chú
+## 9. Ghi chú
 
 - Một số thư mục có thể chứa output build (`target/`) và file cấu hình triển khai.
 - Tùy môi trường máy, bạn cần cài sẵn Java 17+, Maven và Docker trước khi chạy.
