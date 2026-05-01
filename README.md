@@ -70,6 +70,17 @@
   │   ├── 📁 slides/
   │   ├── 📁 video/
   │   └── 📄 README.md
+  ├── 📁 Week8 - Vibe Engineering/      ← Tuần 8: E-Commerce Microservices Toàn Diện
+  │   ├── 📁 .claude/
+  │   ├── 📁 docs/                     (báo cáo .docx từng service)
+  │   ├── 📁 image/                    (screenshots kiến trúc)
+  │   ├── 📁 markdown_requirements/    (đặc tả từng service)
+  │   ├── 📁 PDF_requirements/         (đặc tả PDF cho service)
+  │   ├── 📁 microservices_api_demo/   (cụm demo microservices)
+  │   ├── 📁 ProjectWeb-BE/            (backend 7 microservices + CI/CD)
+  │   ├── 📁 ProjectWeb-main/          (frontend React + Vite)
+  │   ├── 📁 test_requirements/        (báo cáo kiểm thử)
+  │   └── 📄 README.md
   └── 📁 image/
 ```
 
@@ -101,6 +112,7 @@
 | Week 5 | Advanced Coding with GenAI                | Flask, NumPy, OpenAI API, GitHub Copilot, Prompt Engineering  | ✅ Hoàn thành |
 | Week 6 | Production GenAI: Prototype → Production | OpenAI API, Python Decorators, Pytest, Profiling, Fine-tuning | ✅ Hoàn thành |
 | Week 7 | Microservices Architecture & Implementation | Java Spring Boot, Spring Cloud, Eureka, Kafka, Docker, K8s  | ✅ Hoàn thành |
+| Week 8 | Vibe Engineering – E-Commerce toàn diện     | Spring Boot 3, Keycloak, Kafka, Redis, K8s, React, CI/CD     | ✅ Hoàn thành |
 
 ---
 
@@ -359,6 +371,66 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `Java 17` `Spring Boot` `Spring Cloud Gateway` `Eureka` `Kafka` `PostgreSQL` `MongoDB` `Docker` `Docker Compose` `Kubernetes` `Maven`
+
+---
+
+### 🛒 [Week 8 – Vibe Engineering: E-Commerce Microservices Toàn Diện](Week8%20-%20Vibe%20Engineering/README.md)
+
+> **Mục tiêu**: Thiết kế và triển khai một hệ thống e-commerce quy mô doanh nghiệp dựa trên kiến trúc Microservices với đầy đủ các thành phần: Service Discovery, API Gateway, Event-Driven Architecture, Authentication/Authorization, Monitoring, CI/CD và Kubernetes Deployment.
+
+#### 📚 Nội dung chính
+
+- Xây dựng **7 microservices** độc lập với Spring Boot 3.4.4 và Java 21
+- Cấu hình **Spring Cloud Gateway** làm API Gateway với caching và security
+- Sử dụng **Keycloak** + **OAuth2/OIDC** cho authentication và phân quyền RBAC
+- Triển khai **Event-Driven Architecture** với **Apache Kafka** (KRaft 3-node cluster)
+- Áp dụng chiến lược **Database-per-service**: MongoDB cho Product/User/Order, PostgreSQL cho Inventory/Keycloak
+- Caching với **Redis**, Distributed tracing với **Zipkin**, Metrics với **Prometheus**
+- Tích hợp **GitHub Actions CI/CD**: phát hiện thay đổi → build → push Docker Hub → deploy Kubernetes
+- Frontend với **React 18 + Vite + Tailwind CSS** + Zustand state management
+
+#### 🧱 7 Microservices Core
+
+| Service | Port | Database | Trách nhiệm |
+| -------- | ----- | ---------- | -------------- |
+| **Eureka Server** | 8761 | - | Service Discovery & Registry |
+| **API Gateway** | 8181 | - | Định tuyến, CORS, OAuth2, caching |
+| **User Service** | 8081 | MongoDB | Quản lý người dùng, JWT, Redis cache |
+| **Product Service** | 8082 | MongoDB | CRUD sản phẩm, Redis cache |
+| **Order Service** | 8083 | MongoDB | Đặt hàng, Kafka Producer, gọi Product qua Feign |
+| **Notification Service** | 8084 | - | Kafka Consumer, gửi Email xác nhận đơn hàng |
+| **Payment Service** | 8085 | - | Tích hợp VNPay, xử lý thanh toán |
+
+#### 🔄 Luồng nghiệp vụ chính
+
+1. User đăng nhập qua **Keycloak** → nhận JWT token
+2. Request qua **API Gateway** → route đến service tương ứng dựa trên **Eureka** service registry
+3. Đặt hàng: **Order Service** tạo đơn → gửi sự kiện `OrderCreatedEvent` qua **Kafka**
+4. **Notification Service** tiêu thụ sự kiện → gửi Email xác nhận
+5. Các service báo cáo metrics qua **Prometheus**, tracing qua **Zipkin**
+
+#### 🚀 CI/CD Pipeline
+
+| Giai đoạn | Mô tả |
+| ----------- | ------- |
+| **Detect Changes** | Git diff để phát hiện service nào bị thay đổi |
+| **Build** | Maven `mvn clean package -DskipTests` |
+| **Dockerize** | `docker build` → `docker push` lên Docker Hub |
+| **Deploy** | `kubectl apply` các manifest trong `k8s/` lên Kubernetes cluster |
+
+#### 📂 Thành phần dự án
+
+- **`ProjectWeb-BE/`**: Backend chính – 7 microservices, Maven multi-module, Docker Compose (248 dòng), CI/CD pipeline
+- **`ProjectWeb-main/FE/react-e-commerce/`**: Frontend React – components Admin, Cart, Delivery, Payment, Zustand stores
+- **`microservices_api_demo/`**: Cụm demo thay thế với Keycloak, PostgreSQL, inventory-service
+- **`markdown_requirements/` + `PDF_requirements/`**: Đặc tả yêu cầu đầy đủ cho từng service
+- **`test_requirements/`**: Báo cáo kiểm thử kết nối service, Docker live test
+- **`docs/`**: Tài liệu Word chi tiết kiến trúc từng service
+- **`image/`**: Screenshots Eureka, Kafka UI, Keycloak, Prometheus, Zipkin, giao diện web
+
+#### 🛠️ Công cụ & Công nghệ
+
+  `Java 21` `Spring Boot 3.4.4` `Spring Cloud Gateway` `Eureka` `Kafka` `KRaft` `Keycloak` `OAuth2` `JWT` `MongoDB` `PostgreSQL` `Redis` `Zipkin` `Prometheus` `Docker` `Docker Compose` `Kubernetes` `GitHub Actions` `Maven` `React 18` `Vite` `Tailwind CSS` `Zustand`
 
 ---
 

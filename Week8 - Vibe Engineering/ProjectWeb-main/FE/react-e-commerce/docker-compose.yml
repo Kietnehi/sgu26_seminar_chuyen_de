@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    env_file:
+      - ./.env.development
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    name: microservices_api_demo_app-network
+    external: true
