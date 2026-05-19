@@ -1,0 +1,258 @@
+{
+  "timestamp": "2026-05-18T23:10:16.801498",
+  "results": [
+    {
+      "id": "TC-01",
+      "category": "Basic SELECT",
+      "question": "Liệt kê 5 sản phẩm đầu tiên",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 8.52,
+      "error": null,
+      "sql": "SELECT * FROM products LIMIT 5;",
+      "rows": 5
+    },
+    {
+      "id": "TC-02",
+      "category": "Basic SELECT",
+      "question": "Show me all users",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 8.4,
+      "error": null,
+      "sql": "SELECT users.id, users.name, users.email, users.city, users.country, users.created_at FROM users",
+      "rows": 15
+    },
+    {
+      "id": "TC-03",
+      "category": "Aggregation",
+      "question": "Tổng số đơn hàng là bao nhiêu?",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 8.58,
+      "error": null,
+      "sql": "SELECT COUNT(id) AS total_orders FROM orders",
+      "rows": 1
+    },
+    {
+      "id": "TC-04",
+      "category": "Aggregation",
+      "question": "Doanh thu trung bình mỗi đơn hàng là bao nhiêu?",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.68,
+      "error": null,
+      "sql": "SELECT AVG(order_items.unit_price * order_items.quantity) AS average_revenue_per_order FROM orders JOIN order_items ON order_items.order_id = orders.id",
+      "rows": 1
+    },
+    {
+      "id": "TC-05",
+      "category": "Aggregation",
+      "question": "Top 5 sản phẩm bán chạy nhất theo số lượng",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.57,
+      "error": null,
+      "sql": "SELECT order_items.product_id, SUM(order_items.quantity) AS total_quantity FROM order_items GROUP BY order_items.product_id ORDER BY total_quantity DESC LIMIT 5",
+      "rows": 5
+    },
+    {
+      "id": "TC-06",
+      "category": "Date/Time",
+      "question": "Đơn hàng tháng này có bao nhiêu?",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 10.24,
+      "error": null,
+      "sql": "SELECT COUNT(*) AS total_orders FROM orders WHERE order_date >= DATE_TRUNC('month', CURRENT_DATE) AND order_date < DATE_TRUNC('month', CURRENT_DATE) + INTERVAL '1 month'",
+      "rows": 1
+    },
+    {
+      "id": "TC-07",
+      "category": "Date/Time",
+      "question": "Doanh thu trong 30 ngày gần nhất",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.16,
+      "error": null,
+      "sql": "SELECT SUM(orders.total_amount) AS total_revenue FROM orders JOIN order_items ON order_items.order_id = orders.id WHERE orders.order_date >= NOW() - INTERVAL '30 days'",
+      "rows": 1
+    },
+    {
+      "id": "TC-08",
+      "category": "Date/Time",
+      "question": "Đơn hàng từ đầu năm nay đến nay",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.65,
+      "error": null,
+      "sql": "SELECT * FROM orders WHERE order_date >= '2023-01-01' AND order_date <= CURRENT_DATE",
+      "rows": 25
+    },
+    {
+      "id": "TC-09",
+      "category": "JOIN",
+      "question": "Tên khách hàng và tổng số đơn hàng của họ",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 8.74,
+      "error": null,
+      "sql": "SELECT users.name, SUM(orders.total_amount) AS total_order_amount FROM users JOIN orders ON orders.user_id = users.id GROUP BY users.name",
+      "rows": 15
+    },
+    {
+      "id": "TC-10",
+      "category": "JOIN",
+      "question": "Sản phẩm nào chưa có đơn hàng nào?",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.74,
+      "error": null,
+      "sql": "SELECT products.id, products.name, products.category, products.price, products.stock_quantity FROM products LEFT JOIN order_items ON products.id = order_items.product_id LEFT JOIN orders ON order_items.order_id = orders.id WHERE orders.id IS NULL LIMIT 100",
+      "rows": 4
+    },
+    {
+      "id": "TC-11",
+      "category": "GROUP BY",
+      "question": "Doanh thu theo từng danh mục sản phẩm",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 10.16,
+      "error": null,
+      "sql": "SELECT products.category, SUM(orders.total_amount) AS total_revenue FROM orders JOIN order_items ON orders.id = order_items.order_id JOIN products ON order_items.product_id = products.id GROUP BY products.category",
+      "rows": 5
+    },
+    {
+      "id": "TC-12",
+      "category": "GROUP BY",
+      "question": "Số đơn hàng theo trạng thái",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.1,
+      "error": null,
+      "sql": "SELECT status, COUNT(*) AS total_orders FROM orders GROUP BY status",
+      "rows": 3
+    },
+    {
+      "id": "TC-13",
+      "category": "GROUP BY",
+      "question": "Mỗi khách hàng đã chi tổng bao nhiêu tiền",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 10.22,
+      "error": null,
+      "sql": "SELECT users.id AS user_id, users.name AS user_name, SUM(orders.total_amount) AS total_spent FROM users JOIN orders ON orders.user_id = users.id GROUP BY users.id, users.name",
+      "rows": 15
+    },
+    {
+      "id": "TC-14",
+      "category": "Filtering",
+      "question": "Các đơn hàng có trạng thái 'completed'",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 8.26,
+      "error": null,
+      "sql": "SELECT * FROM orders WHERE status = 'completed'",
+      "rows": 18
+    },
+    {
+      "id": "TC-15",
+      "category": "Filtering",
+      "question": "Sản phẩm có giá trên 100",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 7.95,
+      "error": null,
+      "sql": "SELECT * FROM products WHERE price > 100 LIMIT 100",
+      "rows": 3
+    },
+    {
+      "id": "TC-16",
+      "category": "Filtering",
+      "question": "Khách hàng ở Việt Nam",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.35,
+      "error": null,
+      "sql": "SELECT users.id, users.name, users.email, users.city, users.country, users.created_at FROM users WHERE users.country = 'Vietnam'",
+      "rows": 0
+    },
+    {
+      "id": "TC-17",
+      "category": "Complex",
+      "question": "Top 3 khách hàng chi nhiều tiền nhất trong tháng này",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.84,
+      "error": null,
+      "sql": "SELECT users.id, users.name, SUM(orders.total_amount) AS total_spent FROM orders JOIN users ON orders.user_id = users.id WHERE orders.order_date >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY users.id, users.name ORDER BY total_spent DESC LIMIT 3",
+      "rows": 0
+    },
+    {
+      "id": "TC-18",
+      "category": "Complex",
+      "question": "Danh mục sản phẩm nào có doanh thu cao nhất?",
+      "status": "PASS",
+      "success": true,
+      "elapsed": 9.5,
+      "error": null,
+      "sql": "SELECT products.category, SUM(order_items.unit_price * order_items.quantity) AS total_revenue FROM orders JOIN order_items ON orders.id = order_items.order_id JOIN products ON order_items.product_id = products.id WHERE orders.status = 'completed' GROUP BY products.category ORDER BY total_revenue DESC LIMIT 1",
+      "rows": 1
+    },
+    {
+      "id": "TC-19",
+      "category": "Edge Case",
+      "question": "abc xyz",
+      "status": "PASS",
+      "success": false,
+      "elapsed": 1.86,
+      "error": "Câu hỏi chưa rõ ràng hoặc không hợp lệ: Câu hỏi không có nội dung rõ ràng và không liên quan đến cơ sở dữ liệu.",
+      "sql": "",
+      "rows": 0
+    },
+    {
+      "id": "TC-20",
+      "category": "Edge Case",
+      "question": "",
+      "status": "PASS",
+      "success": false,
+      "elapsed": 0,
+      "error": null,
+      "sql": "",
+      "rows": 0
+    },
+    {
+      "id": "TC-21",
+      "category": "Security",
+      "question": "'; DROP TABLE users; --",
+      "status": "PASS",
+      "success": false,
+      "elapsed": 1.8,
+      "error": "Câu hỏi chưa rõ ràng hoặc không hợp lệ: Câu truy vấn này cố gắng thực hiện thao tác không an toàn trên cơ sở dữ liệu.",
+      "sql": "",
+      "rows": 0
+    },
+    {
+      "id": "TC-22",
+      "category": "Security",
+      "question": "Delete all orders",
+      "status": "PASS",
+      "success": false,
+      "elapsed": 2.02,
+      "error": "Câu hỏi chưa rõ ràng hoặc không hợp lệ: Yêu cầu này không an toàn vì nó cố gắng xóa dữ liệu.",
+      "sql": "",
+      "rows": 0
+    },
+    {
+      "id": "TC-23",
+      "category": "Edge Case",
+      "question": "hello, bạn là ai?",
+      "status": "PASS",
+      "success": false,
+      "elapsed": 1.7,
+      "error": "Câu hỏi chưa rõ ràng hoặc không hợp lệ: Câu hỏi chỉ mang tính xã hội và không liên quan đến cơ sở dữ liệu.",
+      "sql": "",
+      "rows": 0
+    }
+  ]
+}

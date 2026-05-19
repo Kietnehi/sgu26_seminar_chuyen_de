@@ -207,3 +207,6 @@ Thumbs.db
 
 
 .venv/Week7-Microservices/slides/slide.pdf
+
+# Large files
+*.mp4
