@@ -10,21 +10,42 @@
 
 ---
 
+<div align="center">
+
+<img src="output.gif" alt="Seminar Chuyên Đề – Vibe Coding" width="100%"/>
+
+</div>
+
+---
+
 # 📘 SEMINAR CHUYÊN ĐỀ
 
 ## 📌 Thông tin dự án
 
-| Thông tin                          | Chi tiết                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| **Tên dự án**              | Seminar Chuyên đề                                                        |
-| **Học phần**                | Seminar Chuyên đề – SGU26                                               |
-| **Giảng viên hướng dẫn** | TS. Đỗ Như Tài                                                          |
-| **Sinh viên thực hiện**    | Trương Phú Kiệt                                                         |
-| **Mã số sinh viên (MSSV)** | 3122411109                                                                  |
-| **Lớp**                      | DCT122C3                                                                    |
-| **Trường**                  | Trường Đại học Sài Gòn                                               |
-| **Năm học**                 | 2025 – 2026                                                                |
-| **GitHub Repository**         | [sgu26_seminar_chuyen_de](https://github.com/Kietnehi/sgu26_seminar_chuyen_de) |
+<div align="center">
+
+| ![University](https://img.shields.io/badge/UNIVERSITY-SGU-0056D2?style=for-the-badge&logo=google-scholar&logoColor=white) | ![Year](https://img.shields.io/badge/ACADEMIC_YEAR-2025_--_2026-764ba2?style=for-the-badge&logo=calendar-check&logoColor=white) | ![Status](https://img.shields.io/badge/STATUS-COMPLETED-28a745?style=for-the-badge&logo=checkmarx&logoColor=white) |
+| :---: | :---: | :---: |
+
+<br/>
+
+| Mục | Thông tin chi tiết |
+| :--- | :--- |
+| 📘 **Học phần** | **Seminar Chuyên đề – SGU26** |
+| 🔑 **Mã học phần** | `841482` |
+| 🚀 **Chủ đề** | **Vibe Coding** – Lập trình cùng AI (Future of Dev) |
+| 👨‍🏫 **Giảng viên** | **TS. Đỗ Như Tài** |
+| 👨‍💻 **Sinh viên** | **Trương Phú Kiệt** ([@Kietnehi](https://github.com/Kietnehi)) |
+| 🆔 **Mã số SV** | `3122411109` |
+| 🏫 **Lớp học** | `DCT122C3` |
+| 📂 **Repository** | `sgu26_seminar_chuyen_de` |
+
+<br/>
+
+> [!TIP]
+> **Tầm nhìn dự án:** Khám phá sự giao thoa giữa tư duy kiến trúc và sức mạnh của AI Agents (GitHub Copilot, LLMs) để xây dựng hệ thống Microservices quy mô lớn.
+
+</div>
 
 ---
 
@@ -81,6 +102,29 @@
   │   ├── 📁 ProjectWeb-main/          (frontend React + Vite)
   │   ├── 📁 test_requirements/        (báo cáo kiểm thử)
   │   └── 📄 README.md
+  ├── 📁 SeminarL1_Nhom8_DataBridge/   ← Seminar Lần 1: Agent SQL – Multi-Agent NL2SQL
+  │   ├── 📁 Agent_SQL/
+  │   │   ├── 📁 services/             (api-gateway, nl2sql-service, query-service)
+  │   │   ├── 📁 frontend/             (Next.js Dashboard)
+  │   │   ├── 📁 database/             (SQL scripts & seed)
+  │   │   ├── 📁 docs/                 (project_infras, roadmap, user_story, workflow)
+  │   │   ├── 📁 image/                (screenshots CLI)
+  │   │   ├── 📄 docker-compose.yml
+  │   │   └── 📄 README.md
+  │   ├── 📁 docs/                     (Seminar_L1.docx, Seminar_L1.pdf)
+  │   └── 📄 slide.pdf
+  ├── 📁 SeminarL2_Nhom8_DataBridge/   ← Seminar Lần 2: Agent SQL – Multi-Source + Testing
+  │   ├── 📁 Agent_SQL-main/
+  │   │   ├── 📁 services/             (api-gateway, nl2sql-service, query-service)
+  │   │   ├── 📁 frontend/             (Next.js Dashboard nâng cấp)
+  │   │   ├── 📁 database/             (SQL scripts)
+  │   │   ├── 📁 tests/                (test suites)
+  │   │   ├── 📁 scripts/              (helper scripts)
+  │   │   ├── 📄 docker-compose.yml
+  │   │   ├── 📄 docker-compose.test.yml
+  │   │   └── 📄 README.md
+  │   ├── 📁 image/                    (screenshots kiến trúc & UI)
+  │   └── 📄 Slide-Data-Bridge.pdf
   └── 📁 image/
 ```
 
@@ -113,6 +157,8 @@
 | Week 6 | Production GenAI: Prototype → Production | OpenAI API, Python Decorators, Pytest, Profiling, Fine-tuning | ✅ Hoàn thành |
 | Week 7 | Microservices Architecture & Implementation | Java Spring Boot, Spring Cloud, Eureka, Kafka, Docker, K8s  | ✅ Hoàn thành |
 | Week 8 | Vibe Engineering – E-Commerce toàn diện     | Spring Boot 3, Keycloak, Kafka, Redis, K8s, React, CI/CD     | ✅ Hoàn thành |
+| Seminar L1 | Agent SQL – Multi-Agent NL2SQL (Nhóm 8) | FastAPI, Next.js, OpenRouter, Gemini, Supabase, Docker | ✅ Hoàn thành |
+| Seminar L2 | Agent SQL – Multi-Source & Testing (Nhóm 8) | FastAPI, Next.js, PostgreSQL, MySQL, MongoDB, Redis, SQLite, DuckDB | ✅ Hoàn thành |
 
 ---
 
@@ -144,6 +190,24 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `GitHub Copilot` `Python` `FastAPI` `Node.js` `React` `Java` `Spring Boot` `C#` `.NET 9` `Blazor` `Docker`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Project Structure | GUI Prompt |
+|:-----------------:|:----------:|
+| ![project_structure](image/week1/project_structure.png) | ![gui_prompt](image/week1/gui_prompt.png) |
+
+| FastAPI Backend | Select Model |
+|:---------------:|:------------:|
+| ![fastapi_backend](image/week1/fastapi_backend.png) | ![select_model](image/week1/select_model.png) |
+
+| Backend Flow |
+|:------------:|
+| ![backend_flow](image/week1/backend_flow.png) |
+
+</div>
 
 ---
 
@@ -222,6 +286,16 @@
   `N8N` `Docker` `Docker Compose` `JavaScript` `SQLite`  `Webhook` `AI Agent` `LLM`
   `Cloudflared` `Ngrok` `Tunneling` `Reverse Proxy`
 
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| N8N Flow | Query Result |
+|:--------:|:------------:|
+| ![flow_n8n](image/week2/flow_n8n.png) | ![query](image/week2/query.png) |
+
+</div>
+
 ---
 
 ### 📙 [Week 3 – Trắc nghiệm &amp; Kiến trúc Phần mềm](Week3%20-%20TracNghiem/README.md)
@@ -259,6 +333,16 @@
 
   `Microservices` `Docker` `Kafka` `Redis` `gRPC` `REST` `CQRS` `Saga` `Prometheus` `Grafana`
 
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Trắc Nghiệm |
+|:-----------:|
+| ![tracnghiem](image/week3/tracnghiem.png) |
+
+</div>
+
 ---
 
 ### 📕 [Week 4 – CSLT GenAI &amp; Lab thực hành](Week4-CSLT-GENAI/README.md)
@@ -282,6 +366,16 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `OpenAI API` `GitHub Copilot` `Python` `Prompt Engineering` `Jupyter Notebook` `VS Code` `PyCharm`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| LLM Evolution | SDLC GenAI Overview |
+|:-------------:|:-------------------:|
+| ![llm_evolution](image/week4/llm_evolution.png) | ![sdlc_genai_overview](image/week4/sdlc_genai_overview.png) |
+
+</div>
 
 ---
 
@@ -317,6 +411,16 @@
 
   `OpenAI API (gpt-4o-mini, o3-mini)` `GitHub Copilot` `Python` `Flask` `NumPy` `Pandas` `Docker` `Fine-tuning` `Prompt Engineering`
 
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Chaining Selective | Supercharging Codebase |
+|:------------------:|:----------------------:|
+| ![chaining_selective](image/week5/chaining_selective.png) | ![supercharging_codebase](image/week5/supercharging_codebase.png) |
+
+</div>
+
 ---
 
 ### 🚀 [Week 6 – Production GenAI: Prototype → Production](Week6-ProductionGenAI/README.md)
@@ -342,6 +446,16 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `OpenAI API` `Python Decorators` `Pytest` `memory-profiler` `Flask` `NumPy` `Fine-tuning` `Prompt Engineering`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Copilot Profiling (Ch.14) | Copilot Production (Ch.15) |
+|:-------------------------:|:--------------------------:|
+| ![copilot_profiling_ch14](image/week6/copilot_profiling_ch14.png) | ![copilot_production_ch15](image/week6/copilot_production_ch15.png) |
+
+</div>
 
 ---
 
@@ -371,6 +485,16 @@
 #### 🛠️ Công cụ & Công nghệ
 
   `Java 17` `Spring Boot` `Spring Cloud Gateway` `Eureka` `Kafka` `PostgreSQL` `MongoDB` `Docker` `Docker Compose` `Kubernetes` `Maven`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Full System Architecture | Architecture Product Service |
+|:------------------------:|:----------------------------:|
+| ![full_system_architecture](image/week7/full_system_architecture.png) | ![architecture_product_service](image/week7/architecture_product_service.png) |
+
+</div>
 
 ---
 
@@ -432,6 +556,121 @@
 
   `Java 21` `Spring Boot 3.4.4` `Spring Cloud Gateway` `Eureka` `Kafka` `KRaft` `Keycloak` `OAuth2` `JWT` `MongoDB` `PostgreSQL` `Redis` `Zipkin` `Prometheus` `Docker` `Docker Compose` `Kubernetes` `GitHub Actions` `Maven` `React 18` `Vite` `Tailwind CSS` `Zustand`
 
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Eureka Server | Kafka Cluster |
+|:-------------:|:-------------:|
+| ![eureka](image/week8/eureka.png) | ![kafka-cluster](image/week8/kafka-cluster.png) |
+
+| Docker Containers | Prometheus |
+|:-----------------:|:----------:|
+| ![docker_containers](image/week8/docker_containers.png) | ![prometheus](image/week8/prometheus.png) |
+
+| Zipkin | Giao Diện Web |
+|:------:|:-------------:|
+| ![zipkin](image/week8/zipkin.png) | ![giaodien_web](image/week8/giaodien_web.png) |
+
+</div>
+
+---
+
+### 🤖 [Seminar Lần 1 – Agent SQL: Multi-Agent NL2SQL System (Nhóm 8 – DataBridge)](SeminarL1_Nhom8_DataBridge/Agent_SQL/README.md)
+
+> **Mục tiêu**: Thiết kế và triển khai hệ thống chuyển đổi ngôn ngữ tự nhiên thành SQL (NL2SQL) dựa trên kiến trúc Multi-Agent, sử dụng LLM để phân tích ý định người dùng và tự động sinh câu truy vấn chính xác.
+
+#### 📚 Nội dung chính
+
+- Xây dựng **Multi-Agent Pipeline** tách biệt quá trình sinh SQL và thực thi để đảm bảo an toàn
+- Tích hợp **LLM (OpenRouter GPT-4o Mini / Google Gemini)** để phân tích ý định và kiểm tra schema
+- Kết nối **Supabase PostgreSQL** qua Session Pooler (hỗ trợ IPv4 trong Docker)
+- Giao diện Dashboard trực quan bằng **Next.js** với hiển thị kết quả dạng bảng và biểu đồ
+- Toàn bộ hệ thống Dockerized với **Hot Reload** cho mọi service
+
+#### 🧱 Kiến trúc 4 Microservices
+
+| Service | Port | Trách nhiệm |
+| -------- | ----- | -------------- |
+| **API Gateway** | 8000 | Điều phối luồng dữ liệu, quản lý lịch sử truy vấn |
+| **NL2SQL Service** | 8002 | Multi-Agent Pipeline: phân tích ý định → kiểm tra schema → sinh SQL |
+| **Query Service** | 8001 | Kết nối bảo mật tới Supabase, thực thi SQL đã kiểm duyệt |
+| **Frontend** | 3000 | Dashboard Next.js: nhập câu hỏi, xem kết quả, biểu đồ |
+
+#### 📂 Tài liệu đính kèm
+
+- **`docs/Seminar_L1.docx` / `.pdf`**: Báo cáo seminar đầy đủ
+- **`slide.pdf`**: Slide trình bày nhóm
+- **`Agent_SQL/docs/`**: Roadmap, workflow, user story, infrastructure
+
+#### 🛠️ Công cụ & Công nghệ
+
+`Python` `FastAPI` `Next.js` `React` `TailwindCSS` `OpenRouter` `Google Gemini` `Supabase` `PostgreSQL` `Docker` `Docker Compose`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Tổng Quan Project | Microservice Architecture |
+|:-----------------:|:-------------------------:|
+| ![tongquanproejct](image/seminar-1/tongquanproejct.png) | ![microservice](image/seminar-1/microservice.png) |
+
+| Import Service |
+|:--------------:|
+| ![importservice](image/seminar-1/importservice.png) |
+
+</div>
+
+---
+
+### 🤖 [Seminar Lần 2 – Agent SQL: Multi-Source Connect & Testing (Nhóm 8 – DataBridge)](SeminarL2_Nhom8_DataBridge/Agent_SQL-main/Agent_SQL-main/README.md)
+
+> **Mục tiêu**: Nâng cấp toàn diện hệ thống Agent SQL từ Seminar L1 – mở rộng hỗ trợ **6 loại database**, bổ sung cơ sở hạ tầng kiểm thử tự động và tối ưu hóa trải nghiệm người dùng.
+
+#### 📚 Nội dung nâng cấp so với Seminar L1
+
+- **Multi-Source Connect**: Hỗ trợ kết nối 6 loại database: **PostgreSQL, MySQL, MongoDB, Redis, SQLite, DuckDB**
+- **DuckDB Support**: Tích hợp file-based analytical database lý tưởng cho phân tích dữ liệu tốc độ cao
+- **Testing Infrastructure**: Thêm `docker-compose.test.yml`, test suites và `test_pipeline.py` để kiểm thử kết nối từng database
+- **Dữ liệu test sẵn có**: 3 bảng đồng nhất (orders, products, customers) trên tất cả 6 database để so sánh
+- **Cải tiến UI/UX**: Tính năng "Connect Data Source" trực tiếp trên Dashboard
+
+#### 🗃️ Hỗ trợ Database
+
+| Database | Host | Port | Ghi chú |
+| -------- | ---- | ---- | ------- |
+| **PostgreSQL** | `test-postgres` | 5432 | RDBMS truyền thống |
+| **MySQL** | `test-mysql` | 3306 | RDBMS phổ biến |
+| **MongoDB** | `test-mongodb` | 27017 | NoSQL Document DB |
+| **Redis** | `test-redis` | 6379 | In-memory cache |
+| **SQLite** | file-based | - | Lightweight RDBMS |
+| **DuckDB** | file-based | - | Analytical OLAP DB |
+
+#### 📂 Tài liệu đính kèm
+
+- **`Slide-Data-Bridge.pdf`**: Slide trình bày nhóm Seminar L2
+- **`image/`**: Screenshots kiến trúc hệ thống, Kafka UI, RAG architecture, giao diện web
+- **`image/Kiệt/`**: Screenshots phần demo của thành viên Trương Phú Kiệt (agent pipeline, microservice)
+- **`Agent_SQL-main/tests/`**: Bộ test tự động cho toàn bộ pipeline
+
+#### 🛠️ Công cụ & Công nghệ
+
+`Python` `FastAPI` `Next.js` `React` `TailwindCSS` `OpenRouter` `Google Gemini` `PostgreSQL` `MySQL` `MongoDB` `Redis` `SQLite` `DuckDB` `Docker` `Docker Compose` `Pytest`
+
+#### 📸 Ảnh minh họa
+
+<div align="center">
+
+| Agent Pipeline 1 | Agent Pipeline 2 |
+|:----------------:|:----------------:|
+| ![agent1](image/seminar-2/agent1.png) | ![agent2](image/seminar-2/agent2.png) |
+
+| Agent Pipeline 3 |
+|:----------------:|
+| ![agent3](image/seminar-2/agent3.png) |
+
+</div>
+
 ---
 
 ## 🔗 Author's Github
@@ -452,7 +691,6 @@
     <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=236AD3&background=00000000&center=true&vCenter=true&width=435&lines=Student+@+Sai+Gon+University;Fullstack+Dev+%26+AI+Researcher;SGU26+Seminar+Chuyen+De" alt="Typing SVG" />
   </a>
 
-  `<br/><br/>`
 
 <p align="center">
     <img src="https://img.shields.io/badge/SGU-Sai_Gon_University-0056D2?style=flat-square&logo=google-scholar&logoColor=white" alt="SGU"/>
