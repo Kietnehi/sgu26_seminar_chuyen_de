@@ -7,7 +7,9 @@
   [![GitHub stars](https://img.shields.io/github/stars/Kietnehi/sgu26_seminar_chuyen_de?style=flat-square&color=yellow)](https://github.com/Kietnehi/sgu26_seminar_chuyen_de/stargazers)
 
 </div>
-
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,java,js,ts,react,nextjs,tailwind,fastapi,spring,postgres,mysql,mongodb,sqlite,redis,kafka,docker,kubernetes,githubactions,git,prometheus" alt="Tech Stack" />
+</p>
 ---
 
 <div align="center">
